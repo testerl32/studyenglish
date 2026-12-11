@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Repaso de inglés: niveles A, B y C</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f2f5fb;--card:#fff;--ink:#1c2844;--mute:#5d6a87;--line:#d9e0ef;--acc:#3a56d4;--acc-ink:#fff;--ok:#1f8a5b;--okbg:#e2f5ec;--bad:#c93a55;--badbg:#fde8ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111829;--card:#1a2338;--ink:#e8edf9;--mute:#9fabc7;--line:#2c3856;--acc:#8ea2ff;--acc-ink:#101830;--ok:#5fd3a0;--okbg:#17342b;--bad:#ff8aa0;--badbg:#3a1d27;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111829;--card:#1a2338;--ink:#e8edf9;--mute:#9fabc7;--line:#2c3856;--acc:#8ea2ff;--acc-ink:#101830;--ok:#5fd3a0;--okbg:#17342b;--bad:#ff8aa0;--badbg:#3a1d27;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.9rem;font-weight:800;line-height:1.2;margin:8px 0 8px}
+p{margin:0 0 14px}
+.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.levels{display:flex;gap:10px;margin:18px 0 22px;flex-wrap:wrap}
+.lv{flex:1 1 150px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.lv b{display:block;font-size:1.1rem}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--acc);color:var(--acc-ink);border:0;border-radius:12px;padding:13px 22px;font-weight:800;font-size:1rem}
+.btn.alt{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--mute);margin-bottom:10px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.q{font-size:1.3rem;font-weight:800;line-height:1.35;margin:0 0 18px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:10px;font-weight:600;font-size:1.02rem}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.fb{margin:6px 0 18px;padding:12px 14px;border-radius:12px;background:var(--bg);border-left:5px solid var(--acc)}
+.fb.ok{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}
+.score{font-size:3rem;font-weight:800;line-height:1;margin:6px 0}
+.res{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.res div{flex:1 1 120px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.res b{font-size:1.25rem}
+.rev{border-top:1px solid var(--line);padding:12px 0}
+.rev small{color:var(--mute)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.modes{display:grid;gap:10px}
+.lvrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mode{text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:14px 16px;font:inherit}
+.mode b{display:block;font-size:1.1rem}
+.mode:hover:not(:disabled){border-color:var(--acc)}
+.mode:disabled{opacity:.55;cursor:default}
+.mode:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.flash{width:100%;min-height:170px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;margin-bottom:6px}
+.top{gap:8px}
+label{font-weight:800;display:block}
+input,select{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin:6px 0 16px}
+input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.word{font-size:2.2rem;font-weight:800;margin:0 0 6px;line-height:1.2}
+.heard{min-height:3em;margin:14px 0 0}
+.linkbtn{background:none;border:0;color:var(--mute);text-decoration:underline;padding:10px 0 0;font:inherit}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+:root{--bg:#f5f0ff;--card:#fff;--ink:#1e1346;--mute:#62588a;--line:#ddd3f7;--acc:#5b2ee5;--acc-ink:#fff;--ok:#0b8f6a;--okbg:#d8f6ec;--bad:#d62f52;--badbg:#ffe1e7;--a:#19c9a0;--b:#ffc93c;--c:#ff5a6e;--hero:#5b2ee5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150d33;--card:#21164a;--ink:#f2edff;--mute:#b4a9db;--line:#37296b;--acc:#a58bff;--acc-ink:#150d33;--ok:#4fe0b2;--okbg:#12392f;--bad:#ff8ca3;--badbg:#43172a;--hero:#3a1fa8}}
+:root[data-theme="dark"]{--bg:#150d33;--card:#21164a;--ink:#f2edff;--mute:#b4a9db;--line:#37296b;--acc:#a58bff;--acc-ink:#150d33;--ok:#4fe0b2;--okbg:#12392f;--bad:#ff8ca3;--badbg:#43172a;--hero:#3a1fa8}
+h1,h2,.q,.word,.score,.mode b,.btn,.chip{font-family:"Fredoka","Nunito",system-ui,sans-serif}
+.card{border:2px solid var(--line);border-radius:22px;box-shadow:0 5px 0 var(--line)}
+.hero{background:var(--hero);color:#fff;border-radius:26px;padding:24px 22px 26px;margin-bottom:18px;box-shadow:0 6px 0 color-mix(in srgb,var(--hero) 55%,#000)}
+.hero h1{color:#fff;font-size:2.4rem;font-weight:700;margin:12px 0 6px}
+.hero p{color:#e9e0ff;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-block;border-radius:999px;padding:4px 14px;font-weight:600;color:#1e1346;background:var(--b)}
+.chip.a{background:var(--a)}.chip.b{background:var(--b)}.chip.c{background:var(--c)}
+.hero .chip{font-size:1.1rem;padding:6px 18px}
+.btn{border-radius:16px;box-shadow:0 4px 0 color-mix(in srgb,var(--acc) 55%,#000);font-weight:600;font-size:1.05rem;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--acc) 55%,#000)}
+.btn.alt{box-shadow:none;border-width:2px}
+.bar{height:12px;border-radius:12px}.bar i{background:var(--a)}
+.q{font-size:1.45rem;font-weight:600}
+.opt{border-radius:16px;font-weight:700;box-shadow:0 3px 0 var(--line)}
+.score{font-size:3.6rem;color:var(--acc);font-weight:700}
+.modes{gap:12px}
+.mode{display:flex;gap:14px;align-items:center;border-radius:20px;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);padding:14px}
+.mode b{font-size:1.15rem;font-weight:600}.mode span span{display:block}
+.mode:hover:not(:disabled){transform:translateY(-1px)}
+.bd{flex:none;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-family:"Fredoka",sans-serif;font-weight:700;font-size:1.5rem;background:var(--acc);color:#fff}
+.m-A .bd{background:var(--a);color:#1e1346}.m-B .bd{background:var(--b);color:#1e1346}.m-C .bd{background:var(--c);color:#1e1346}
+.m-sim .bd{background:var(--c)}.m-miss .bd{background:var(--b)}.m-cards .bd{background:var(--a)}
+.lvrow .mode{flex-direction:column;align-items:flex-start;gap:8px}
+.res div{border:0;border-radius:16px;background:color-mix(in srgb,var(--b) 28%,var(--card))}
+.res div:nth-child(2){background:color-mix(in srgb,var(--a) 28%,var(--card))}
+.res div:nth-child(3){background:color-mix(in srgb,var(--c) 26%,var(--card))}
+.res div:nth-child(4){background:color-mix(in srgb,var(--acc) 22%,var(--card))}
+.res b{font-family:"Fredoka",sans-serif;font-size:1.5rem}
+.word{font-size:2.6rem;color:var(--acc);font-weight:700}
+.fb{border-radius:14px}
+.m-estudiar .bd,.m-guia .bd{background:var(--a);color:#1e1346}.m-practicar .bd,.m-full .bd{background:var(--b);color:#1e1346}
+.m-simulacro .bd{background:var(--c);color:#1e1346}.m-examen .bd{background:var(--acc);color:var(--acc-ink)}
+.m-xA .bd{background:var(--a);color:#1e1346}.m-xB .bd{background:var(--b);color:#1e1346}.m-xC .bd{background:var(--c);color:#1e1346}
+.m-vq .bd{background:var(--c);color:#1e1346}.m-voz .bd{background:var(--acc);color:var(--acc-ink)}
+.gd{margin:0 0 12px;padding:16px}.gd p{margin:6px 0 0}
+h2{font-family:"Fredoka","Nunito",sans-serif;margin:20px 0 10px}
+.chip.v{background:var(--acc);color:var(--acc-ink)}
+.top{align-items:center}
+.pass{background:var(--bg);border-left:5px solid var(--b);border-radius:12px;padding:12px 14px;margin:0 0 16px}
+.modes h2{margin:14px 0 0}
+.m-prueba .bd,.m-vall .bd{background:var(--a);color:#1e1346}.m-rush .bd,.m-irr .bd{background:var(--b);color:#1e1346}
+.m-all .bd,.m-phv .bd{background:var(--c);color:#1e1346}.m-prep .bd,.m-tips .bd{background:var(--a);color:#1e1346}
+.chip.f{background:var(--acc);color:var(--acc-ink)}
+.m-fce .bd,.m-FX .bd{background:var(--c);color:#1e1346}
+.m-F1 .bd,.m-F2 .bd,.m-F3 .bd,.m-F4 .bd,.m-F5 .bd{background:var(--b);color:#1e1346}
+.m-FL .bd,.m-FM .bd{background:var(--a);color:#1e1346}
+#ty{margin:6px 0 12px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}
+.nums label{font-weight:600;font-size:.92rem}.nums input{margin:4px 0 6px}
+.m-libro .bd{background:var(--c);color:#1e1346}.m-BK1 .bd,.m-BK2 .bd,.m-BK3 .bd,.m-BK4 .bd{background:var(--b);color:#1e1346}
+@media (max-width:380px){.nums{grid-template-columns:1fr}}
+textarea{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);resize:vertical;line-height:1.5;margin:10px 0 4px}
+textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.m-WR .bd{background:var(--c);color:#1e1346}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var LV={A:"Nivel A (básico)",B:"Nivel B (intermedio)",C:"Nivel C (avanzado)"};
+var Q=[
+["A","She ___ a student.",["am","is","are","be"],1,"Con she/he/it usamos “is”: She is a student."],
+["A","I ___ breakfast at 7 every day.",["has","having","have","am have"],2,"Con I usamos “have” en presente simple."],
+["A","There ___ two books on the table.",["is","are","be","has"],1,"Para plural usamos “there are”."],
+["A","What time ___ you get up?",["do","does","are","did"],0,"Con you, la pregunta en presente simple lleva “do”."],
+["A","My brother is ___ than me.",["tall","tallest","taller","more tall"],2,"Adjetivo corto + er: taller than."],
+["B","If it rains tomorrow, we ___ at home.",["would stay","will stay","stayed","stay"],1,"Primer condicional: If + presente, will + verbo."],
+["B","I have lived here ___ 2015.",["for","since","from","during"],1,"“Since” va con un punto en el tiempo (2015); “for” con una duración."],
+["B","She asked me where ___.",["did I live","do I live","I lived","lived I"],2,"En estilo indirecto el orden es afirmativo: where I lived."],
+["B","This bridge ___ in 1990.",["built","was built","is built","has built"],1,"Voz pasiva en pasado: was built."],
+["B","You ___ smoke here. It’s forbidden.",["don’t have to","mustn’t","needn’t","aren’t"],1,"“Mustn’t” expresa prohibición; “don’t have to” solo falta de obligación."],
+["C","If I ___ known, I would have helped.",["have","had","would have","knew"],1,"Tercer condicional: If + past perfect (had known), would have + participio."],
+["C","Hardly ___ arrived when the meeting started.",["she had","had she","has she","she has"],1,"Después de “hardly” se invierte el orden: had she arrived."],
+["C","She suggested ___ the project.",["to postpone","postpone","postponing","to postponing"],2,"“Suggest” va seguido de verbo + ing."],
+["C","I wish I ___ more time.",["have","had","would have","having"],1,"Para deseos sobre el presente usamos el pasado: I wish I had."],
+["C","By next year, he ___ here for ten years.",["works","will work","will have worked","has worked"],2,"Futuro perfecto: will have + participio, para algo que se completa antes de un momento futuro."]
+];
+LV.V="Vocabulario";
+var NEW=[
+["A","They ___ from Peru.",["is","am","are","be"],2,"Con “they” usamos “are”."],
+["A","He ___ TV every night.",["watch","watches","watching","watchs"],1,"Con he/she/it el verbo lleva -s o -es: watches."],
+["A","___ you like pizza?",["Does","Do","Are","Is"],1,"Con “you” la pregunta en presente simple usa “do”."],
+["A","My birthday is ___ March.",["on","at","in","to"],2,"Con meses usamos “in”."],
+["A","I ___ a car. I take the bus.",["don’t have","doesn’t have","haven’t","not have"],0,"La negación con I es “don’t” + verbo."],
+["A","Look! The children ___ in the park.",["play","plays","are playing","played"],2,"Acción que ocurre ahora: presente continuo (are playing)."],
+["A","She is ___ student in my class.",["the best","best","more good","gooder"],0,"Superlativo de good: the best."],
+["B","If I ___ you, I would study more.",["am","will be","would be","were"],3,"Segundo condicional: If + pasado (were), would + verbo."],
+["B","She has worked here ___ five years.",["since","from","during","for"],3,"“For” va con una duración (five years)."],
+["B","These cars ___ in Japan.",["make","made","are making","are made"],3,"Voz pasiva en presente: are made."],
+["B","I’m looking forward to ___ you.",["seeing","see","saw","to see"],0,"Después de “look forward to” va verbo + ing."],
+["B","He drives ___ than his brother.",["more carefully","more careful","carefullier","most carefully"],0,"Adverbio largo: more carefully than."],
+["B","You ___ wear a seatbelt. It’s the law.",["can","might","must","would"],2,"“Must” expresa obligación."],
+["B","I’m tired because I ___ all day.",["work","am work","have been working","will work"],2,"Acción que empezó antes y continúa: present perfect continuous."],
+["B","Do you know where ___?",["the station is","is the station","station is the","the station are"],0,"En preguntas indirectas el orden es afirmativo."],
+["B","She said she ___ tired.",["is","be","were","was"],3,"En estilo indirecto el verbo retrocede: is pasa a was."],
+["B","There isn’t ___ milk left.",["some","many","any","a"],2,"En negativas con incontables usamos “any”."],
+["B","He is the man ___ lives next door.",["who","which","whose","where"],0,"Para personas, pronombre relativo “who”."],
+["C","She is used to ___ up early.",["getting","get","got","be get"],0,"“Be used to” va seguido de verbo + ing."],
+["C","Not only ___ late, but he also forgot the documents.",["he was","is he","he is","was he"],3,"Después de “not only” al inicio se invierte: was he."],
+["C","I’d rather you ___ smoke here.",["don’t","didn’t","won’t","not"],1,"“I’d rather + sujeto” se usa con pasado: didn’t."],
+["C","The report must ___ by Friday.",["finish","finished","be finished","to finish"],2,"Pasiva con modal: must be finished."],
+["C","Had I known, I ___ come.",["would have","will","would","had"],0,"Tercer condicional invertido: would have + participio."],
+["C","Despite ___ tired, she kept studying.",["she was","of being","was","being"],3,"“Despite” va con verbo + ing: being."],
+["C","He denied ___ the window.",["to break","breaking","break","having break"],1,"“Deny” va seguido de verbo + ing."],
+["C","It’s high time we ___ home.",["go","will go","went","are going"],2,"“It’s high time” va con pasado: went."],
+["C","No sooner ___ sat down than the phone rang.",["had she","she had","has she","did she"],0,"Después de “no sooner” se invierte: had she."],
+["C","I regret ___ you that the job has been filled.",["telling","tell","told","to tell"],3,"“Regret to tell” = lamento informar."],
+["C","If only I ___ harder last year!",["studied","would study","had studied","study"],2,"Lamento del pasado: if only + had + participio."],
+["C","She suggested that he ___ a doctor.",["sees","see","saw","seeing"],1,"Después de “suggest that” va el verbo base: see."],
+["C","The more you practise, ___ you become.",["better","the best","best","the better"],3,"Estructura: the more…, the better."],
+["C","Neither of the students ___ the answer.",["knows","know","are knowing","have known"],0,"“Neither of” lleva verbo singular: knows."],
+["C","By the time we arrived, the film ___.",["already started","had already started","has already started","was already start"],1,"Acción anterior a otra en el pasado: past perfect."],
+["C","The book, ___ cover is red, is mine.",["who","which","whose","that"],2,"“Whose” indica posesión."],
+["C","I’m thinking of ___ my job.",["change","to change","changed","changing"],3,"Después de preposición va verbo + ing."]
+];
+var PA="Ana is twelve years old. She lives in Cusco with her mother and her dog, Toby. Every morning she walks to school. She likes music and plays the guitar on Saturdays.";
+var PB="Last summer, Marco joined a volunteer program in a small village. He helped build a library and taught English to the children. At first it was difficult because he did not speak the local language, but he made friends quickly. Now he wants to go back next year.";
+var PC="Although remote work has become popular, some experts argue that it can reduce creativity. Spontaneous conversations in the office often lead to new ideas, which are harder to reproduce online. However, companies that offer flexible schedules report higher employee satisfaction.";
+var TOP=["Tiempos verbales","Condicionales","Preposiciones","Phrasal verbs","Vocabulario en contexto","Formación de palabras","Lectura","Gramática mixta"];
+var NEW2=[
+["A","I live ___ Lima.",["on","in","at","to"],1,"Con ciudades usamos “in”.","Preposiciones"],
+["A","The class starts ___ 8 o’clock.",["in","on","at","by"],2,"Con horas exactas usamos “at”.","Preposiciones"],
+["A","She goes to work ___ bus.",["on","by","with","in"],1,"Con medios de transporte usamos “by”: by bus.","Preposiciones"],
+["A","The cat is hiding ___ the table.",["under","at","to","for"],0,"“Under” significa debajo de.","Preposiciones"],
+["B","I’m interested ___ learning French.",["on","at","in","for"],2,"Se dice “interested in”.","Preposiciones"],
+["B","She is very good ___ maths.",["at","in","on","with"],0,"Se dice “good at”.","Preposiciones"],
+["B","He is afraid ___ spiders.",["from","of","about","to"],1,"Se dice “afraid of”.","Preposiciones"],
+["B","We are waiting ___ the bus.",["to","for","at","on"],1,"Se dice “wait for”.","Preposiciones"],
+["C","She is responsible ___ the whole project.",["of","for","about","with"],1,"Se dice “responsible for”.","Preposiciones"],
+["C","He apologised ___ being late.",["to","about","for","of"],2,"Se dice “apologise for” + verbo con -ing.","Preposiciones"],
+["B","Please ___ your shoes before you come in.",["take out","put out","take off","get off"],2,"“Take off” = quitarse (ropa o zapatos).","Phrasal verbs"],
+["B","Can you ___ the music? It’s too loud.",["turn up","turn down","turn on","turn into"],1,"“Turn down” = bajar el volumen.","Phrasal verbs"],
+["B","I’ll ___ you at the station at six.",["pick out","take up","pick up","look up"],2,"“Pick up” = recoger a alguien.","Phrasal verbs"],
+["B","She looks ___ her little brother after school.",["for","at","after","up"],2,"“Look after” = cuidar.","Phrasal verbs"],
+["B","Don’t ___ studying, even if it is hard.",["give in","give out","give away","give up"],3,"“Give up” = rendirse, dejar de hacer algo.","Phrasal verbs"],
+["B","We ran ___ of milk, so I went to the shop.",["off","away","up","out"],3,"“Run out of” = quedarse sin.","Phrasal verbs"],
+["C","The match was ___ because of the storm.",["called on","called off","called up","called in"],1,"“Call off” = cancelar.","Phrasal verbs"],
+["C","I can’t put ___ with this noise any longer.",["on","off","out","up"],3,"“Put up with” = soportar.","Phrasal verbs"],
+["C","She came ___ with a brilliant idea.",["across","up","out","over"],1,"“Come up with” = idear, proponer.","Phrasal verbs"],
+["C","Their plan fell ___ at the last minute.",["over","off","through","back"],2,"“Fall through” = fracasar.","Phrasal verbs"],
+["A","Yesterday I ___ to the market.",["go","goed","went","gone"],2,"El pasado de go es went.","Tiempos verbales"],
+["A","Please be quiet! The baby ___.",["sleeps","sleep","slept","is sleeping"],3,"Acción que ocurre ahora: presente continuo.","Tiempos verbales"],
+["A","We ___ at home last night.",["was","were","are","be"],1,"Con we, el pasado de to be es were.","Tiempos verbales"],
+["B","She ___ never been to Spain.",["has","have","is","was"],0,"Con she, present perfect: has + participio.","Tiempos verbales"],
+["B","When I arrived, she ___ dinner.",["was cooking","cooked","cooks","has cooked"],0,"Acción en progreso en un momento pasado: pasado continuo.","Tiempos verbales"],
+["B","He ___ in Cusco since 2018.",["lives","lived","is living","has lived"],3,"Con “since” usamos present perfect.","Tiempos verbales"],
+["B","I ___ to the gym tomorrow. I’ve already planned it.",["am going","go","went","have gone"],0,"Plan ya decidido: am going to / presente continuo.","Tiempos verbales"],
+["C","This time next week, I ___ on a beach.",["will lie","am lying","will be lying","have lain"],2,"Acción en progreso en el futuro: future continuous.","Tiempos verbales"],
+["C","She was tired because she ___ for two hours.",["waited","was waiting","had been waiting","has waited"],2,"Acción continua anterior a un momento pasado: past perfect continuous.","Tiempos verbales"],
+["C","I’ll call you as soon as I ___.",["will arrive","arrived","arrive","arriving"],2,"Después de “as soon as” usamos presente simple, no futuro.","Tiempos verbales"],
+["B","If you heat ice, it ___.",["melt","melts","will melted","melted"],1,"Condicional cero: hechos generales, presente + presente.","Condicionales"],
+["B","Unless you hurry, you ___ the bus.",["miss","missed","will miss","would miss"],2,"“Unless” + presente, will + verbo.","Condicionales"],
+["B","If it ___ tomorrow, we will cancel the trip.",["rains","will rain","rained","would rain"],0,"Primer condicional: If + presente.","Condicionales"],
+["C","If she had studied, she ___ the exam.",["would pass","will pass","would have passed","had passed"],2,"Tercer condicional: would have + participio.","Condicionales"],
+["C","If I ___ rich, I would travel the world.",["am","was being","will be","were"],3,"Segundo condicional: If + were, would + verbo.","Condicionales"],
+["C","Provided that you ___ on time, we’ll go.",["arrive","will arrive","arrived","arriving"],0,"“Provided that” funciona como “if”: va con presente.","Condicionales"],
+["A","I need to ___ my homework before dinner.",["make","do","play","take"],1,"Con homework usamos “do”.","Vocabulario en contexto"],
+["A","She wears a ___ to keep her head warm.",["shoe","belt","hat","glove"],2,"“Hat” = sombrero o gorro.","Vocabulario en contexto"],
+["A","The opposite of “hot” is ___.",["warm","cold","soft","dry"],1,"Lo contrario de hot es cold.","Vocabulario en contexto"],
+["B","He is very ___. He never tells lies.",["lazy","rude","honest","shy"],2,"“Honest” = honesto.","Vocabulario en contexto"],
+["B","Our flight was ___ for two hours because of the fog.",["lost","delayed","missed","ended"],1,"“Delayed” = retrasado.","Vocabulario en contexto"],
+["B","She earns a good ___ at her new job.",["price","fee","salary","bill"],2,"“Salary” = sueldo.","Vocabulario en contexto"],
+["C","The company decided to ___ a new manager.",["apply","approve","attach","appoint"],3,"“Appoint” = nombrar en un cargo.","Vocabulario en contexto"],
+["C","His speech was so ___ that many people cried.",["moved","move","moving","mover"],2,"“Moving” = conmovedor.","Vocabulario en contexto"],
+["C","We must ___ the problem before it gets worse.",["defeat","carry","tackle","hide"],2,"“Tackle a problem” = abordar un problema.","Vocabulario en contexto"],
+["C","It is ___ that you bring your ID to the exam.",["optional","essential","unlikely","pointless"],1,"“Essential” = indispensable.","Vocabulario en contexto"],
+["B","She speaks English very ___.",["fluent","fluently","fluency","fluented"],1,"Para modificar un verbo usamos un adverbio: fluently.","Formación de palabras"],
+["B","This app is very ___. It saves me a lot of time.",["use","useless","useful","using"],2,"“Useful” = útil.","Formación de palabras"],
+["B","He drives ___, so he never has accidents.",["carefully","careful","care","careless"],0,"Adverbio de careful: carefully.","Formación de palabras"],
+["C","Her ___ to help others is admirable.",["willing","willingness","willed","willingly"],1,"Después de “her” necesitamos un sustantivo: willingness.","Formación de palabras"],
+["C","Losing his passport was an ___ mistake.",["forgive","forgiving","unforgivable","forgiven"],2,"“Unforgivable” = imperdonable.","Formación de palabras"],
+["C","We were surprised by his ___. He told the whole truth.",["honest","honestly","honesty","honor"],2,"Sustantivo de honest: honesty.","Formación de palabras"],
+["A","Where does Ana live?",["In Lima","In Cusco","In Arequipa","In Trujillo"],1,"El texto dice que vive en Cusco.","Lectura",PA],
+["A","How does Ana go to school?",["By bus","By car","She walks","By bike"],2,"El texto dice que camina al colegio.","Lectura",PA],
+["A","What does Ana do on Saturdays?",["She plays the guitar","She walks the dog","She goes to school","She plays football"],0,"Los sábados toca la guitarra.","Lectura",PA],
+["B","What did Marco do in the village?",["He opened a shop","He helped build a library and taught English","He studied medicine","He worked on a farm"],1,"Ayudó a construir una biblioteca y enseñó inglés.","Lectura",PB],
+["B","Why was it difficult at first?",["He was ill","He had no money","He did not speak the local language","The children were rude"],2,"No hablaba el idioma local.","Lectura",PB],
+["B","What does Marco want to do next year?",["Return to the village","Move to another country","Learn a new job","Open a school"],0,"Quiere volver a la aldea el próximo año.","Lectura",PB],
+["C","What is the main idea of the text?",["Remote work is always better","Remote work has both advantages and drawbacks","Offices should be closed","Creativity is not important"],1,"El texto presenta tanto un problema (creatividad) como un beneficio (satisfacción).","Lectura",PC],
+["C","According to the text, why can remote work reduce creativity?",["Workers are lazy","Offices are quieter","There are fewer spontaneous conversations","Computers are slow"],2,"Las conversaciones espontáneas son más difíciles de reproducir en línea.","Lectura",PC],
+["C","What do companies with flexible schedules report?",["Lower costs","More errors","Higher employee satisfaction","Fewer clients"],2,"Reportan mayor satisfacción de los empleados.","Lectura",PC]
+];
+var XV=[["luggage","equipaje","Please carry your luggage."],["schedule","horario","What is your schedule today?"],["crowded","lleno de gente","The bus was very crowded."],["shy","tímido","She is shy with strangers."],["reliable","confiable","He is a reliable friend."],["affordable","asequible","They sell affordable clothes."],["increase","aumentar","Prices increase every year."],["reduce","reducir","We must reduce waste."],["environment","medio ambiente","We must protect the environment."],["housework","tareas del hogar","I do the housework on Sundays."],["neighbour","vecino","My neighbour is very kind."],["lonely","solitario","He felt lonely in the city."],["proud","orgulloso","I am proud of you."],["lend","prestar","Can you lend me a pen?"]];
+var IRR=[["be / was, were / been","ser o estar"],["have / had / had","tener"],["do / did / done","hacer"],["go / went / gone","ir"],["see / saw / seen","ver"],["take / took / taken","tomar, llevar"],["make / made / made","hacer, fabricar"],["give / gave / given","dar"],["come / came / come","venir"],["know / knew / known","saber, conocer"],["think / thought / thought","pensar"],["buy / bought / bought","comprar"],["bring / brought / brought","traer"],["eat / ate / eaten","comer"],["write / wrote / written","escribir"],["speak / spoke / spoken","hablar"],["drive / drove / driven","manejar"],["begin / began / begun","empezar"],["choose / chose / chosen","elegir"],["forget / forgot / forgotten","olvidar"],["leave / left / left","salir, dejar"],["meet / met / met","conocer, reunirse"],["run / ran / run","correr"],["understand / understood / understood","entender"]];
+var PHV=[["take off","quitarse; despegar (avión)","Take off your coat."],["pick up","recoger","I’ll pick you up at six."],["turn down","bajar el volumen; rechazar","He turned down the offer."],["give up","rendirse, dejar de hacer","Never give up."],["look after","cuidar","She looks after her brother."],["call off","cancelar","They called off the match."],["put up with","soportar","I can’t put up with the noise."],["come up with","idear","She came up with a plan."],["fall through","fracasar","The deal fell through."],["find out","descubrir","I found out the truth."],["get along with","llevarse bien con","I get along with my cousin."],["look for","buscar","I’m looking for my keys."],["set up","establecer, armar","They set up a company."],["break down","averiarse","The car broke down."],["carry on","continuar","Carry on reading."],["work out","resolver; hacer ejercicio","I work out every day."]];
+var PREP=[["interested in","interesado en","I’m interested in music."],["good at","bueno en","She is good at maths."],["afraid of","miedo de","He is afraid of dogs."],["responsible for","responsable de","She is responsible for the team."],["depend on","depender de","It depends on the weather."],["listen to","escuchar","Listen to the teacher."],["wait for","esperar","We wait for the bus."],["look at","mirar","Look at this photo."],["worried about","preocupado por","I’m worried about the exam."],["different from","diferente de","This is different from that."],["apologise for","disculparse por","He apologised for being late."],["belong to","pertenecer a","This book belongs to me."]];
+var TIPS=[["Lee toda la pregunta","Antes de elegir, lee la oración completa y todas las opciones."],["Descarta primero","Elimina las respuestas que sabes que están mal."],["Controla el tiempo","En el simulacro tienes menos de 25 segundos por pregunta."],["No te trabes","Si dudas, avanza y responde con tu mejor intento."],["Practica cada día","20 minutos diarios rinden más que 3 horas un solo día."],["Repasa tus errores","Usa Repaso de errores todos los días."],["Habla en voz alta","Usa el vocabulario con voz para mejorar la pronunciación."],["Descansa","Duerme bien la noche antes del examen."]];
+var GD2=[["A","Artículos a / an / the","a antes de sonido consonante, an antes de vocal, the para algo ya conocido.","an apple, a book, the sun"],["A","Pasado simple","Verbos regulares + ed; los irregulares cambian (go, went).","I went to the market yesterday."],["B","Present perfect y pasado simple","Pasado simple: momento terminado. Present perfect: conecta con el presente.","I lived in Lima in 2019. I have lived here since 2020."],["B","Segundo condicional","If + pasado, would + verbo. Situaciones imaginarias.","If I were you, I would study more."],["B","Pronombres relativos","who: personas; which: cosas; whose: posesión; where: lugares.","The man who lives next door."],["C","Pasiva con modales","modal + be + participio.","The report must be finished by Friday."],["C","Conectores","although y despite: contraste; however: sin embargo; therefore: por lo tanto.","Although it was late, we kept working."],["C","Past perfect","had + participio, para una acción anterior a otra en el pasado.","When we arrived, the film had started."]];
+Q=Q.concat(NEW,NEW2);Q.sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:0});
+var VOC=[
+["scholarship","beca","She won a scholarship to study abroad."],
+["abroad","en el extranjero","I want to study abroad next year."],
+["deadline","fecha límite","The deadline is on Friday."],
+["achieve","lograr","You can achieve your goals."],
+["improve","mejorar","I want to improve my English."],
+["challenge","desafío","Learning a language is a challenge."],
+["fluent","fluido","He is fluent in three languages."],
+["knowledge","conocimiento","Reading increases your knowledge."],
+["attend","asistir","I attend classes every Saturday."],
+["experience","experiencia","It was a great experience."],
+["opportunity","oportunidad","This is a great opportunity."],
+["pronunciation","pronunciación","Her pronunciation is very clear."],
+["borrow","pedir prestado","Can I borrow your dictionary?"],
+["enough","suficiente","I don’t have enough time."],
+["succeed","tener éxito","Hard work helps you succeed."],
+["require","requerir","This job requires good English."]
+];
+var XV2=[["convince","convencer","He convinced me to join."],["pursue","perseguir un objetivo","She pursued her dream."],["neglect","descuidar","Don’t neglect your health."],["avoid","evitar","Try to avoid mistakes."],["ignore","ignorar","He ignored my advice."],["refuse","negarse","She refused to help."],["approve","aprobar","The council approved the plan."],["assume","suponer","I assume you are right."],["expand","ampliar","They want to expand the business."],["complain","quejarse","He complained about the food."],["recover","recuperarse","She recovered quickly."],["survive","sobrevivir","Few plants survive in the desert."],["support","apoyar","My family supports me."],["wonder","preguntarse","I wonder what time it is."],["gather","reunir","They gathered in the square."],["suffer","sufrir","He suffers from headaches."],["enormous","enorme","They live in an enormous house."],["tiny","diminuto","It was a tiny room."],["ancient","antiguo","We visited an ancient temple."],["curious","curioso","Children are curious."],["generous","generoso","She is very generous."],["stubborn","terco","He is too stubborn to listen."],["ambitious","ambicioso","She is an ambitious student."],["reasonable","razonable","The price is reasonable."]];
+VOC=VOC.concat(XV,XV2);
+VOC.forEach(function(v,n){var o=[1,5,9].map(function(d){return VOC[(n+d)%VOC.length][1]}),at=n%4;o.splice(at,0,v[1]);Q.push(["V","What does “"+v[0]+"” mean?",o,at,"“"+v[0]+"” significa “"+v[1]+"”. Ejemplo: "+v[2]])});
+var EXP=[["used to","solía","I used to play football."],["look forward to","tener ganas de (+ ing)","I look forward to seeing you."],["run out of","quedarse sin","We ran out of milk."],["take part in","participar en","She took part in the contest."]];
+var GD=[
+
+["A","Verbo to be","I am, you are, he/she/it is, we/you/they are.","She is a student."],
+["A","Presente simple","Con he/she/it el verbo lleva -s. Preguntas con do/does.","He watches TV. Do you like pizza?"],
+["A","There is / there are","There is + singular, there are + plural.","There are two books."],
+["A","Comparativos","Adjetivo corto + er; adjetivo largo con more.","taller, more careful"],
+["B","Primer condicional","If + presente, will + verbo.","If it rains, we will stay."],
+["B","Present perfect","have/has + participio. Since: punto en el tiempo; for: duración.","I have lived here for five years."],
+["B","Voz pasiva","be + participio.","The bridge was built in 1990."],
+["B","Modales","must: obligación; mustn’t: prohibido; don’t have to: no es necesario.","You mustn’t smoke here."],
+["B","Estilo indirecto","El verbo retrocede un tiempo y el orden queda afirmativo.","She said she was tired."],
+["C","Tercer condicional","If + had + participio, would have + participio.","If I had known, I would have helped."],
+["C","Inversión","Con hardly, never, not only, no sooner: auxiliar antes del sujeto.","Hardly had she arrived when it rained."],
+["C","Gerundio o infinitivo","enjoy, deny, suggest + ing; decide, want + to.","He denied breaking it."],
+["C","Wish e if only","Presente: wish + pasado. Pasado: wish + had + participio.","I wish I had more time."],
+["C","Futuro perfecto","will have + participio.","By May he will have worked here ten years."]
+];
+GD=GD.concat(GD2);
+var app=document.getElementById("app"),set=[],i=0,ans=[],mode="",tick=null,left=0,tsecs=0,users={},user=null;
+try{users=JSON.parse(localStorage.getItem("ing_users"))||{}}catch(e){users={}}
+function save(){if(user)users[user.u]=user;try{localStorage.setItem("ing_users",JSON.stringify(users))}catch(e){}}
+function hash(s){var d=new TextEncoder().encode(s);if(window.crypto&&crypto.subtle)return crypto.subtle.digest("SHA-256",d).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return("0"+x.toString(16)).slice(-2)}).join("")});var h=5381;for(var k=0;k<s.length;k++)h=((h<<5)+h+s.charCodeAt(k))|0;return Promise.resolve("f"+h)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function shuf(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+function sample(a,n){return shuf(a).slice(0,n)}
+function stop(){if(tick){clearInterval(tick);tick=null}}
+function range(l){var r=[];Q.forEach(function(q,n){if(q[0]===l)r.push(n)});return r}
+function fmt(s){return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+function pct(a,b){return b?Math.round(a/b*100)+"%":"-"}
+function pl(l){var v=user.st.lv[l]||[0,0];return pct(v[0],v[1])}
+var IC={estudiar:"📚",practicar:"✏️",simulacro:"🏁",prueba:"✅",irr:"🔁",phv:"🧩",prep:"🔗",tips:"💡",vall:"🔠",rush:"⚡",all:"🏃",T:"🧠",guia:"📖",cards:"🃏",voz:"🎤",full:"📝",A:"A",B:"B",C:"C",vq:"🔤",miss:"🎯",sim:"⏱️",xA:"A",xB:"B",xC:"C"};
+function M(id,t,d,off){return '<button class="mode m-'+id+'" data-m="'+id+'"'+(off?" disabled":"")+'><span class="bd" aria-hidden="true">'+(IC[id]||IC[id[0]]||"•")+'</span><span><b>'+t+'</b><span class="mute">'+d+'</span></span></button>'}
+function bind(){
+ app.querySelectorAll(".mode").forEach(function(b){b.onclick=function(){go(b.dataset.m)}});
+ var o=document.getElementById("out");if(o)o.onclick=function(){stop();user=null;welcome("in")};
+ var k=document.getElementById("back");if(k)k.onclick=menu;
+}
+function welcome(tab){
+ var nw=tab==="new";
+ app.innerHTML='<div class="hero"><div class="chips"><span class="chip a">A</span><span class="chip b">B</span><span class="chip c">C</span></div><h1>English, paso a paso</h1><p>'+(nw?"Crea tu cuenta para guardar tu progreso.":"Entra con tu usuario y tu contraseña.")+'</p></div><div class="card"><label for="us">Usuario</label><input id="us" maxlength="20" autocomplete="username" autocapitalize="none">'+(nw?'<label for="nm">Tu nombre</label><input id="nm" maxlength="30" autocomplete="given-name">':'')+'<label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="'+(nw?"new-password":"current-password")+'">'+(nw?'<label for="gl">Nota que quieres lograr en el Cambridge</label><select id="gl"><option value="A">Nivel A</option><option value="B">Nivel B</option><option value="C">Nivel C</option></select>':'')+'<p id="er" role="alert" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" id="go">'+(nw?"Crear cuenta":"Entrar")+'</button><button class="linkbtn" id="sw">'+(nw?"Ya tengo cuenta":"Crear una cuenta nueva")+'</button><p class="mute" style="margin:8px 0 0">Las cuentas se guardan solo en este dispositivo.</p></div>';
+ var er=document.getElementById("er"),V=function(id){return document.getElementById(id).value};
+ document.getElementById("sw").onclick=function(){welcome(nw?"in":"new")};
+ document.getElementById("go").onclick=function(){
+  var u=V("us").trim().toLowerCase(),pw=V("pw");
+  if(u.length<3||pw.length<4){er.textContent="Usuario de 3 letras o más y contraseña de 4 o más.";return}
+  if(nw){
+   if(users[u]){er.textContent="Ese usuario ya existe.";return}
+   var salt=Math.random().toString(36).slice(2);
+   hash(salt+pw).then(function(h){user={u:u,name:V("nm").trim()||u,salt:salt,h:h,goal:V("gl"),st:{ans:0,ok:0,lv:{A:[0,0],B:[0,0],C:[0,0],V:[0,0]},bestSim:0,vtry:0,vok:0},missed:[],hist:[],v:3};save();menu()});
+  }else{
+   var r=users[u];if(!r){er.textContent="Usuario o contraseña incorrectos.";return}
+   hash(r.salt+pw).then(function(h){if(h===r.h){user=r;if(r.v!==3){r.missed=[];r.seen={};r.v=3;save()}menu()}else er.textContent="Usuario o contraseña incorrectos."});
+  }
+ };
+}
+function header(){
+ var s=user.st,hs=user.hist.slice(-3).reverse().map(function(x){return x.n+" "+x.t+"/"+x.m+" ("+x.d+")"}).join(", ");
+ return '<div class="hero"><div class="chips"><span class="chip '+user.goal.toLowerCase()+'">Meta: nota '+user.goal+'</span></div><h1>Hola, '+esc(user.name)+'</h1><p>Elige qué quieres hacer hoy.</p></div><div class="card" style="margin-bottom:18px"><div class="res"><div>Respondidas<br><b>'+s.ans+'</b></div><div>Aciertos<br><b>'+pct(s.ok,s.ans)+'</b></div><div>Simulacros<br><b>'+user.hist.filter(function(x){return x.n.indexOf("Simulacro")===0}).length+'</b></div><div>Pronunciación<br><b>'+pct(s.vok,s.vtry)+'</b></div></div><p class="mute" style="margin:0">Aciertos por nivel: A '+pl("A")+', B '+pl("B")+', C '+pl("C")+', vocabulario '+pl("V")+', Cambridge '+pl("F")+'</p>'+(hs?'<p class="mute" style="margin:6px 0 0">Últimos resultados: '+esc(hs)+'</p>':'')+fa()+'<button class="linkbtn" id="out">Cerrar sesión</button></div>';
+}
+function menu(){
+ stop();
+ app.innerHTML=header()+'<div class="modes">'+M("estudiar","Estudiar","Formato del examen, gramática B2, vocabulario, writing y speaking.")+M("practicar","Practicar","Partes 1 a 7, listening, writing, speaking y más práctica.")+M("prueba","Prueba","Prueba rápida con tiempo para ver cómo vas.")+M("simulacro","Simulacro","Simulacro de Reading and Use of English y de Listening.")+M("final","Examen final","140 preguntas del estilo Cambridge. Cada intento trae preguntas distintas.")+'</div>';
+ bind();
+}
+function gram(){var r=[];Q.forEach(function(q,n){if(q[0]!=="V"&&q[0]!=="F"&&q[0]!=="A")r.push(n)});return r}
+function tp(q){return q[5]||"Gramática mixta"}
+function cnt(t){return gram().filter(function(n){return tp(Q[n])===t}).length}
+function sub(sec){
+ var T={estudiar:["Estudiar","Teoría, listas y consejos para aprender antes de practicar."],practicar:["Practicar","Con explicación después de cada respuesta. Elige cómo quieres entrenar."],prueba:["Prueba","15 preguntas por nivel, con tiempo. Se aprueba con 70%."],simulacro:["Simulacro","El examen final: preguntas distintas cada vez, sin ver respuestas hasta el final."]}[sec];
+ var h='<div class="hero"><h1>'+T[0]+'</h1><p>'+T[1]+'</p></div><div class="modes">';
+ if(sec==="estudiar")h+=M("guia","Guía de gramática","Reglas y ejemplos de los niveles A, B y C.")+M("irr","Verbos irregulares","24 verbos con pasado y participio.")+M("PH","Phrasal verbs","60 por grupos, tarjetas con seguimiento y quizzes.")+M("prep","Preposiciones frecuentes","Palabras que siempre van con la misma preposición.")+M("cards","Tarjetas de vocabulario","Palabras, expresiones y phrasal verbs para memorizar.")+M("voz","Vocabulario con voz","Escucha y practica la pronunciación.")+M("tips","Consejos para el examen","Cómo prepararte y qué hacer durante la prueba.");
+ if(sec==="practicar")h+='<h2>Por nivel</h2>'+M("full","Práctica mixta","15 preguntas al azar de los tres niveles.")+'<div class="lvrow">'+M("A","Nivel A",range("A").length+" preguntas")+M("B","Nivel B",range("B").length+" preguntas")+M("C","Nivel C",range("C").length+" preguntas")+'</div><h2>Por tema</h2>'+TOP.map(function(t,k){return M("T"+k,t,cnt(t)+" preguntas")}).join("")+'<h2>Vocabulario</h2>'+M("vq","Quiz de vocabulario","10 palabras al azar.")+M("vall","Todo el vocabulario",range("V").length+" palabras.")+'<h2>Retos</h2>'+M("rush","Contrarreloj","10 preguntas en 3 minutos.")+M("all","Maratón","Todas las preguntas de gramática ("+gram().length+").")+M("miss","Repaso de errores",user.missed.length?("Practica las "+user.missed.length+" que fallaste."):"Aparece cuando falles alguna pregunta.",!user.missed.length);
+ if(sec==="prueba")h+='<div class="lvrow">'+["A","B","C"].map(function(l){return M("x"+l,"Prueba "+l,"15 preguntas, 10 min")}).join("")+'</div>';
+ if(sec==="simulacro")h+=M("sim","Empezar el examen final","50 de gramática y lectura más 10 de vocabulario, en 25 minutos. Tu mejor puntaje: "+user.st.bestSim+"/60.");
+ app.innerHTML=h+'</div><div class="row"><button class="btn alt" id="back">Volver al inicio</button></div>';
+ bind();
+}
+function ref(t,s,R){
+ stop();mode="ref";
+ app.innerHTML='<div class="hero"><h1>'+t+'</h1><p>'+s+'</p></div>'+R.map(function(r){return '<div class="card gd"><b>'+esc(r[0])+'</b><p>'+esc(r[1])+'</p>'+(r[2]?'<p class="mute">'+esc(r[2])+'</p>':'')+'</div>'}).join("")+'<div class="row"><button class="btn" id="back">Volver</button></div>';
+ document.getElementById("back").onclick=function(){sub("estudiar")};
+}
+function go(m){
+ if(["estudiar","practicar","prueba","simulacro","fce","libro"].indexOf(m)>-1)return sub(m);if(m.slice(0,2)==="BK")return bookTest(+m[2]);if(m[0]==="P")return phgo(m);
+ var G=range;
+ if(m==="full")start("full",sample(G("A"),5).concat(sample(G("B"),5),sample(G("C"),5)));
+ else if(m.length===1&&"ABC".indexOf(m)>-1)start("lvl",shuf(G(m)));
+ else if(m==="vq")start("lvl",sample(G("V"),10));
+ else if(m==="vall")start("lvl",shuf(G("V")));
+ else if(m==="rush")start("lvl",sample(gram(),10),180);
+ else if(m==="all")start("lvl",shuf(gram()));
+ else if(m[0]==="T"&&m.length===2)start("lvl",shuf(gram().filter(function(n){return tp(Q[n])===TOP[+m[1]]})));
+ else if(m==="sim")start("sim",sample(G("A"),10).concat(sample(G("B"),18),sample(G("C"),22),sample(G("V"),10)),1500);
+ else if(m[0]==="x")start("exam",sample(G(m[1]),15),600);
+ else if(m==="miss"){if(user.missed.length)start("miss",user.missed.slice())}
+ else if(m==="WR")writing();else if(m==="final")start("final",finalSet(),7200);else if(m==="PLAN")ref("Plan de estudio de 4 semanas","Un plan sencillo para estudiar sin agobiarte.",PLAN);else if(m[0]==="F")fgo(m);else if(m==="guia")guia();else if(m==="voz")voz();else if(m==="cards")cards();
+ else if(m==="irr")ref("Verbos irregulares","Aprende las tres formas: base, pasado y participio.",IRR);
+ else if(m==="phv")ref("Phrasal verbs","Verbos con partícula que cambian de significado.",PHV);
+ else if(m==="prep")ref("Preposiciones frecuentes","Palabras que siempre van con la misma preposición.",PREP);
+ else if(m==="tips")ref("Consejos para el examen","Antes y durante la prueba.",TIPS);
+}
+function start(m,idx,secs){
+ stop();mode=m;set=idx;i=0;ans=[];tsecs=secs||0;set.forEach(function(x){var q=Q[x];if(q[2].length){var c=q[2][q[3]];q[2]=shuf(q[2]);q[3]=q[2].indexOf(c)}});
+ if(tsecs){left=tsecs;tick=setInterval(function(){left--;var e=document.getElementById("tm");if(e)e.textContent=fmt(left);if(left<=0)end()},1000)}
+ show();
+}
+function show(){
+ var q=Q[set[i]],h='<div class="top"><span class="chip '+q[0].toLowerCase()+'">'+LV[q[0]]+'</span>'+(tsecs?'<span>Tiempo <b id="tm">'+fmt(left)+'</b></span>':'')+'<span>'+(i+1)+' de '+set.length+'</span></div><div class="bar"><i style="width:'+(i/set.length*100)+'%"></i></div><div class="card">'+(q[7]?'<div class="row" style="margin:0 0 14px"><button class="btn alt" id="au">Escuchar audio</button></div>':'')+(q[6]?'<p class="pass">'+esc(q[6])+'</p>':'')+'<p class="q">'+esc(q[1])+'</p><div id="opts">';
+ q[2].forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+esc(o)+'</button>'});
+ if(!q[2].length)h+='<input id="ty" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Tu respuesta"><button class="btn" id="ck">'+(blind()?"Siguiente":"Comprobar")+'</button>';
+ h+='</div><div id="fb"></div></div><div class="row"><button class="btn alt" id="menu">Salir al menú</button></div>';
+ app.innerHTML=h;
+ var bs=app.querySelectorAll(".opt");
+ bs.forEach(function(b){b.onclick=function(){pick(+b.dataset.k,bs)}});
+ document.getElementById("menu").onclick=function(){stop();menu()};
+ var ck=document.getElementById("ck");if(ck){ck.onclick=subm;var ty=document.getElementById("ty");ty.onkeydown=function(e){if(e.key==="Enter")subm()};ty.focus()}
+ var au=document.getElementById("au");if(au)au.onclick=function(){speak(q[7],"en-GB")};
+}
+function pick(k,bs){
+ var q=Q[set[i]],good=chk(q,k),last=i===set.length-1;ans[i]=k;
+ if(blind()){if(last)end();else{i++;show()}return}
+ bs.forEach(function(b,n){b.disabled=true;if(n===q[3])b.classList.add("ok");else if(n===k)b.classList.add("bad")});
+ document.getElementById("fb").innerHTML='<div class="fb '+(good?"ok":"bad")+'"><b>'+(good?"¡Correcto!":"Respuesta correcta: "+esc(right(q)))+'</b><br>'+esc(q[4])+'</div><button class="btn" id="nx">'+(last?"Ver resultado":"Siguiente")+'</button>';
+ var nx=document.getElementById("nx");nx.focus();
+ nx.onclick=function(){if(last)end();else{i++;show()}};
+}
+function record(by,tot,t){
+ var s=user.st,m=0;
+ ["A","B","C","V","F"].forEach(function(l){if(tot[l]){var v=s.lv[l]=s.lv[l]||[0,0];v[0]+=by[l];v[1]+=tot[l];m+=tot[l]}});
+ s.ans+=m;s.ok+=t;
+ if(mode==="sim"&&t>s.bestSim)s.bestSim=t;
+ if(mode==="sim"||mode==="exam"||mode==="full"||mode==="fsim"||mode==="final"){user.hist.push({n:mode==="final"?"Examen final":mode==="fsim"?"Simulacro Cambridge":mode==="sim"?"Simulacro":mode==="exam"?"Prueba":"Práctica",t:t,m:set.length,d:new Date().toLocaleDateString("es-PE")});user.hist=user.hist.slice(-20)}
+ save();
+}
+function end(){
+ stop();
+ var by={},tot={},tt={},tb={},t=0,wrong=[],n=set.length;
+ set.forEach(function(x,p){var q=Q[x],ok=chk(q,ans[p]);tot[q[0]]=(tot[q[0]]||0)+1;by[q[0]]=by[q[0]]||0;var tn=q[5]||"Otras";tt[tn]=(tt[tn]||0)+1;tb[tn]=(tb[tn]||0)+(ok?1:0);
+  if(ok){by[q[0]]++;t++}else wrong.push(p);
+  var at=user.missed.indexOf(x);if(!ok&&at<0)user.missed.push(x);if(ok&&at>=0)user.missed.splice(at,1)});
+ record(by,tot,t);
+ if(mode==="final"){user.seen=user.seen||{};set.forEach(function(x){user.seen[x]=1});save()}
+ var pc=t/n,h='<h1>Resultado</h1><div class="card"><div class="score">'+t+' / '+n+'</div>';
+ if(mode==="full"||mode==="sim"){
+  var lvl=pc<.45?"A":pc<.75?"B":"C";
+  var msg={A:"Conviene reforzar las bases: verbo to be, presente simple, there is/are y comparativos.",B:"Tienes una buena base. Practica condicionales, voz pasiva, estilo indirecto y verbos modales.",C:"Vas muy bien. Sigue con condicionales mixtos, inversiones y futuros perfectos."}[lvl];
+  h+='<p class="mute">Nivel estimado según esta práctica</p><p><b>'+LV[lvl]+'</b></p><p>'+msg+'</p>';
+ }
+ if(mode==="fsim"||mode==="final")h+='<p class="mute">Estimación orientativa</p><p><b>'+(pc>=.8?"Nivel de nota A":pc>=.7?"Nivel de nota B":pc>=.6?"Nivel de nota C":"Todavía por debajo de B2")+'</b></p><p class="mute">La nota real también depende de Writing, Listening y Speaking.</p>';
+ if(mode==="final")h+=finalReport(tb,tt,pc);
+ if(mode==="exam")h+='<p><b>'+(pc>=.7?"Aprobado":"Aún no aprobado")+'</b> <span class="mute">(se aprueba con 70%)</span></p>';
+ h+='<div class="res">';
+ if(mode==="final"||mode==="fsim")Object.keys(tt).forEach(function(k){h+='<div>'+esc(k)+'<br><b>'+tb[k]+'/'+tt[k]+'</b></div>'});else ["A","B","C","V","F"].forEach(function(l){if(tot[l])h+='<div>'+LV[l]+'<br><b>'+by[l]+'/'+tot[l]+'</b></div>'});
+ h+='</div>';
+ if(wrong.length){h+='<h2 style="font-size:1.15rem;margin:18px 0 4px">Para repasar</h2>';
+  wrong.forEach(function(p){var q=Q[set[p]];h+='<div class="rev"><b>'+esc(q[1])+'</b><br>Tu respuesta: '+esc(shown(q,ans[p]))+'<br>Correcta: <b>'+esc(right(q))+'</b><br><small>'+esc(q[4])+'</small></div>'})}
+ else h+='<p><b>¡Sin errores!</b></p>';
+ h+='<div class="row"><button class="btn" id="again">Intentar de nuevo</button><button class="btn alt" id="menu">Menú</button></div></div>';
+ app.innerHTML=h;
+ document.getElementById("again").onclick=function(){var s=mode==="miss"?user.missed.slice():set.slice();if(s.length){start(mode,s,tsecs);window.scrollTo(0,0)}else menu()};
+ document.getElementById("menu").onclick=menu;
+ window.scrollTo(0,0);
+}
+function guia(){
+ stop();mode="guia";var h='<div class="hero"><h1>Guía de gramática</h1><p>Lee la regla y luego practica.</p></div>';
+ ["A","B","C"].forEach(function(l){
+  h+='<h2><span class="chip '+l.toLowerCase()+'">'+LV[l]+'</span></h2>';
+  GD.filter(function(g){return g[0]===l}).forEach(function(g){h+='<div class="card gd"><b>'+esc(g[1])+'</b><p>'+esc(g[2])+'</p><p class="mute">Ejemplo: '+esc(g[3])+'</p></div>'});
+ });
+ app.innerHTML=h+'<div class="row"><button class="btn" id="back">Volver</button></div>';
+ document.getElementById("back").onclick=function(){sub("estudiar")};
+}
+function cards(){
+ stop();mode="cards";var c=0,flip=false,D=VOC.concat(EXP,PHV);
+ function draw(){
+  var k=D[c];
+  app.innerHTML='<div class="top"><span>Tarjetas de vocabulario</span><span>'+(c+1)+' de '+D.length+'</span></div><div class="bar"><i style="width:'+((c+1)/D.length*100)+'%"></i></div><button class="card flash" id="fc" aria-label="Voltear tarjeta">'+(flip?'<p class="q">'+esc(k[1])+'</p><p class="mute">'+esc(k[2])+'</p>':'<p class="q">'+esc(k[0])+'</p><p class="mute">Toca para ver el significado</p>')+'</button><div class="row"><button class="btn alt" id="pv">Anterior</button><button class="btn" id="nx">Siguiente</button><button class="btn alt" id="menu">Menú</button></div>';
+  document.getElementById("fc").onclick=function(){flip=!flip;draw()};
+  document.getElementById("pv").onclick=function(){c=(c+D.length-1)%D.length;flip=false;draw()};
+  document.getElementById("nx").onclick=function(){c=(c+1)%D.length;flip=false;draw()};
+  document.getElementById("menu").onclick=menu;
+ }
+ draw();
+}
+function speak(t,l){if(!window.speechSynthesis)return false;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=l||"en-US";u.rate=.85;speechSynthesis.speak(u);return true}
+function voz(){
+ stop();mode="voz";var c=0,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ function draw(){
+  var k=VOC[c];
+  app.innerHTML='<div class="top"><span>Vocabulario con voz</span><span>'+(c+1)+' de '+VOC.length+'</span></div><div class="bar"><i style="width:'+((c+1)/VOC.length*100)+'%"></i></div><div class="card"><p class="word">'+esc(k[0])+'</p><p>'+esc(k[1])+'</p><p class="mute">'+esc(k[2])+'</p><div class="row"><button class="btn alt" id="ls">Escuchar</button><button class="btn alt" id="le">Escuchar frase</button><button class="btn" id="sp">Hablar</button></div><p class="heard" id="hd" aria-live="polite"></p></div><div class="row"><button class="btn alt" id="pv">Anterior</button><button class="btn" id="nx">Siguiente</button><button class="btn alt" id="menu">Menú</button></div>';
+  var hd=document.getElementById("hd");
+  function say(t){if(!speak(t))hd.textContent="Tu navegador no tiene voz para leer en inglés."}
+  document.getElementById("ls").onclick=function(){say(k[0])};
+  document.getElementById("le").onclick=function(){say(k[2])};
+  document.getElementById("sp").onclick=function(){
+   if(!SR){hd.textContent="Este navegador no reconoce voz. Prueba con Chrome.";return}
+   var r=new SR();r.lang="en-US";r.maxAlternatives=5;hd.textContent="Escuchando…";
+   r.onresult=function(e){
+    var alts=[];for(var j=0;j<e.results[0].length;j++)alts.push(e.results[0][j].transcript.toLowerCase().trim());
+    var ok=alts.some(function(a){return a.replace(/[^a-z ]/g,"").split(" ").indexOf(k[0])>-1});
+    user.st.vtry++;if(ok)user.st.vok++;save();
+    hd.innerHTML=ok?'<b style="color:var(--ok)">¡Bien dicho!</b> Escuché “'+esc(alts[0])+'”.':'<b style="color:var(--bad)">Casi.</b> Escuché “'+esc(alts[0])+'”. Escucha el modelo e inténtalo otra vez.';
+   };
+   r.onerror=function(){hd.textContent="No pude usar el micrófono. Revisa el permiso del navegador y vuelve a intentar."};
+   try{r.start()}catch(e){}
+  };
+  document.getElementById("pv").onclick=function(){c=(c+VOC.length-1)%VOC.length;draw()};
+  document.getElementById("nx").onclick=function(){c=(c+1)%VOC.length;draw()};
+  document.getElementById("menu").onclick=menu;
+ }
+ draw();
+}
+LV.F="Cambridge First";
+var FCE=[];
+function F1(s,o,a,e){FCE.push(["F",s,o,a,e,"Parte 1"])}
+function F2(s,a,e){FCE.push(["F",s,[],a,e,"Parte 2"])}
+function F3(s,a,e){FCE.push(["F",s,[],a,e,"Parte 3"])}
+function F4(p,s,a,e){FCE.push(["F",s,[],a,e,"Parte 4",p])}
+F1("The new manager ___ a great deal of experience to the team.",["carries","brings","takes","holds"],1,"Colocación: bring experience.");
+F1("I can’t put ___ with his rude behaviour any longer.",["up","on","out","off"],0,"Phrasal verb: put up with = soportar.");
+F1("Heavy rain ___ serious problems for farmers.",["made","did","caused","gave"],2,"Colocación: cause problems.");
+F1("___ the bad weather, we enjoyed our holiday.",["Despite","Although","However","Whereas"],0,"“Despite” va seguido de un sustantivo; “although” va con una oración.");
+F1("I’m afraid I can’t ___ a new laptop right now.",["afford","pay","spend","manage"],0,"“Afford” = permitirse económicamente.");
+F1("He ___ his mind and decided to stay at home.",["moved","changed","turned","altered"],1,"Colocación: change your mind.");
+F1("Please ___ attention to the instructions.",["give","make","pay","take"],2,"Colocación: pay attention.");
+F1("The company’s profits have ___ sharply this year.",["raised","risen","arisen","lifted"],1,"“Rise” es intransitivo (sin objeto): have risen.");
+F1("Jane takes ___ her mother; they both love painting.",["after","over","up","on"],0,"“Take after” = parecerse a un familiar.");
+F1("I’d like to ___ a complaint about the service.",["do","make","give","say"],1,"Colocación: make a complaint.");
+F1("There has been a lot of ___ about the new law in the media.",["debate","fight","quarrel","strike"],0,"“Debate” = debate público.");
+F1("I’ll ___ you know as soon as I have any news.",["tell","let","say","make"],1,"Expresión: let someone know.");
+F1("The film was so boring that I nearly ___ asleep.",["fell","dropped","slipped","went"],0,"Expresión: fall asleep.");
+F1("He ___ the exam because he hadn’t studied enough.",["lost","failed","missed","refused"],1,"Colocación: fail an exam.");
+F1("I’m looking ___ to meeting you next week.",["up","forward","out","ahead"],1,"Expresión: look forward to.");
+F1("The hotel was fully ___, so we couldn’t get a room.",["booked","taken","kept","closed"],0,"Colocación: fully booked.");
+F1("She ___ me of my sister; they look so alike.",["reminds","remembers","recalls","resembles"],0,"“Remind someone of” = recordarle a alguien.");
+F1("The traffic was ___, so I arrived late.",["heavy","thick","strong","big"],0,"Colocación: heavy traffic.");
+F1("I’m not very ___ on spicy food.",["keen","pleased","happy","proud"],0,"Expresión: be keen on = gustarle.");
+F1("He ___ out of the car and ran into the building.",["jumped","dropped","flew","threw"],0,"“Jump out of” = saltar fuera de.");
+F1("The thieves ___ into the house through a window.",["broke","cut","tore","crashed"],0,"Phrasal verb: break into = entrar por la fuerza.");
+F1("I’m afraid the manager is ___ at the moment. Can I take a message?",["busy","occupied","engaged","working"],0,"“Busy” es la opción natural para una persona ocupada.");
+F1("The book was ___ into twenty languages.",["translated","transferred","transmitted","transformed"],0,"“Translate” = traducir.");
+F1("Could you ___ me a favour and look after my dog?",["do","make","give","take"],0,"Expresión: do someone a favour.");
+F2("She has lived here ___ 2010.",["since"],"“Since” indica el punto de inicio en el tiempo.");
+F2("If I ___ you, I would apologise.",["were"],"Segundo condicional: If I were you.");
+F2("He didn’t go to work ___ he was ill.",["because","as","since"],"Conector de causa.");
+F2("I have never been ___ Spain.",["to"],"Be + to con lugares.");
+F2("This is the ___ interesting book I have ever read.",["most"],"Superlativo de adjetivo largo: the most interesting.");
+F2("He asked me ___ I wanted to join the club.",["if","whether"],"Pregunta indirecta con if o whether.");
+F2("The more you practise, ___ better you will become.",["the"],"Estructura: the more…, the better.");
+F2("I’m not used ___ getting up early.",["to"],"Be used to + verbo con -ing.");
+F2("She suggested ___ to the cinema.",["going"],"Suggest + verbo con -ing.");
+F2("___ she was tired, she went out with her friends.",["although","though"],"Conector de contraste.");
+F2("There isn’t ___ milk left.",["any"],"En negativas con incontables: any.");
+F2("He is much taller ___ his brother.",["than"],"Comparativo: taller than.");
+F2("I wish I ___ more free time.",["had"],"Deseo sobre el presente: wish + pasado.");
+F2("She is married ___ a doctor.",["to"],"Se dice married to.");
+F2("They have been waiting ___ two hours.",["for"],"“For” con una duración.");
+F2("___ of the two cars is faster?",["which"],"Elección entre dos opciones: which.");
+F2("You ___ better see a doctor.",["had"],"Consejo: had better + verbo base.");
+F2("I spent all day ___ the house.",["cleaning"],"Spend time + verbo con -ing.");
+F2("He is interested ___ astronomy.",["in"],"Se dice interested in.");
+F2("It was raining heavily, ___ we stayed at home.",["so"],"“So” introduce una consecuencia.");
+F3("She is a very ___ person. (CREATE)",["creative"],"Adjetivo: creative.");
+F3("Her ___ to strangers surprised everyone. (KIND)",["kindness"],"Sustantivo: kindness.");
+F3("It was an ___ story. (BELIEVE)",["unbelievable"],"Prefijo un- y sufijo -able.");
+F3("He spoke very ___ so everyone understood. (CLEAR)",["clearly"],"Adverbio: clearly.");
+F3("The ___ of the event was excellent. (ORGANISE)",["organisation","organization"],"Sustantivo: organisation.");
+F3("We were ___ by the results. (DISAPPOINT)",["disappointed"],"Adjetivo en -ed para sentimientos.");
+F3("This medicine is ___ against headaches. (EFFECT)",["effective"],"Adjetivo: effective.");
+F3("The city has a large ___ area. (INDUSTRY)",["industrial"],"Adjetivo: industrial.");
+F3("His ___ to leave surprised us. (DECIDE)",["decision"],"Sustantivo: decision.");
+F3("She works as a ___ for a newspaper. (JOURNAL)",["journalist"],"Persona: journalist.");
+F3("The film was too ___ for children. (VIOLENCE)",["violent"],"Adjetivo: violent.");
+F3("It is ___ to finish by tomorrow. (POSSIBLE)",["impossible"],"Prefijo im- delante de p.");
+F3("He gave a ___ performance. (SUCCESS)",["successful"],"Adjetivo: successful.");
+F3("Their ___ lasted for many years. (FRIEND)",["friendship"],"Sustantivo: friendship.");
+F3("The ___ of the plan is the cost. (WEAK)",["weakness"],"Sustantivo: weakness.");
+F3("She made a ___ cake. (WONDER)",["wonderful"],"Adjetivo: wonderful.");
+F3("I have a lot of ___ at work. (RESPONSIBLE)",["responsibilities"],"Sustantivo plural: responsibilities.");
+F3("He drives very ___. (CARE)",["carefully"],"Adverbio: carefully.");
+F3("The ___ between the two is small. (DIFFER)",["difference"],"Sustantivo: difference.");
+F3("She is a ___ musician. (TALENT)",["talented"],"Adjetivo: talented.");
+F3("He is ___ by a big company. (EMPLOY)",["employed"],"Participio: employed.");
+F4("I haven’t seen him for a week. (LAST)","The ___ him was a week ago.",["last time i saw"],"Estructura: The last time I saw him was…");
+F4("It’s not necessary for you to come early. (HAVE)","You ___ come early.",["don't have to","do not have to"],"No es necesario: don’t have to.");
+F4("She started learning French five years ago. (BEEN)","She ___ French for five years.",["has been learning"],"Present perfect continuous.");
+F4("Tom is taller than Jack. (AS)","Jack ___ as tall as Tom.",["is not","isn't"],"Comparación negativa: not as … as.");
+F4("‘I’ll help you tomorrow,’ she said. (PROMISED)","She ___ me the next day.",["promised to help"],"Promise + to + verbo.");
+F4("Unless you hurry, you’ll miss the bus. (IF)","You’ll miss the bus ___ hurry.",["if you don't","if you do not"],"Unless = if … not.");
+F4("The film was so good that we watched it twice. (SUCH)","It was ___ we watched it twice.",["such a good film that"],"Such + a + adjetivo + sustantivo + that.");
+F4("She regrets selling her car. (WISHES)","She ___ her car.",["wishes she hadn't sold","wishes she had not sold"],"Wish + past perfect para lamentar el pasado.");
+F4("People say he is very rich. (SAID)","He ___ very rich.",["is said to be"],"Pasiva impersonal: is said to be.");
+F4("It’s a long time since I last went abroad. (BEEN)","I ___ abroad for a long time.",["haven't been","have not been"],"Present perfect con for.");
+F4("The teacher made the students stay late. (WERE)","The students ___ stay late by the teacher.",["were made to"],"Pasiva de make: were made to + verbo.");
+F4("Perhaps he forgot the meeting. (MIGHT)","He ___ the meeting.",["might have forgotten"],"Posibilidad en el pasado: might have + participio.");
+F4("Her English is better than mine. (AS)","My English is not ___ hers.",["as good as"],"Estructura: not as … as.");
+F4("The soup was too hot to eat. (ENOUGH)","The soup wasn’t ___ to eat.",["cool enough"],"Adjetivo + enough.");
+var CP1="When the city introduced bike-sharing five years ago, officials expected only a small number of enthusiasts to use it. Instead, thousands of commuters switched from buses to bicycles within months. Journeys became faster in the centre and air quality improved slightly. However, shop owners complained that fewer customers could park near their doors, and several demanded that the scheme be reduced. The mayor insists the benefits outweigh the problems, though she has promised to listen to local businesses.";
+var CP2="Many teenagers struggle to wake up for early lessons, and researchers believe this is not simply laziness. During adolescence the body clock shifts, so young people feel sleepy later in the evening and naturally wake later in the morning. Some schools that moved their start time by an hour reported better attendance and fewer accidents among students. Critics, however, point out that parents’ working hours make later starts difficult, and that the real problem may be late-night use of screens.";
+var CP3="Fifteen-year-old Maya Torres didn’t plan to become an inventor. She simply wanted her grandfather, who has poor eyesight, to take his medicine safely. Using parts from an old phone, she built a small box that says aloud the name of each pill and the time to take it. Her school entered the device in a national competition, where it won first prize. Maya says the award was a surprise, but what she values most is her grandfather’s relief.";
+function F5(s,o,a,e,p){FCE.push(["F",s,o,a,e,"Parte 5",p])}
+F5("What surprised the officials about the bike-sharing scheme?",["How many people used it","How little it cost","How quickly it was built","How much shop owners liked it"],0,"Esperaban pocos usuarios y hubo miles.",CP1);
+F5("Why were some shop owners unhappy?",["Bicycles blocked the pavements","Customers found it harder to park","The scheme made journeys slower","Fewer buses stopped in the centre"],1,"Menos clientes podían estacionar cerca.",CP1);
+F5("What is the mayor’s attitude to the scheme?",["She plans to end it","She is unsure about its results","She supports it but will consider complaints","She thinks the businesses are wrong"],2,"Defiende el plan pero promete escuchar a los comercios.",CP1);
+F5("What do researchers say about teenagers who find it hard to get up?",["They need stricter routines","Their body clock changes","They go to bed too early","They avoid difficult lessons"],1,"Durante la adolescencia el reloj biológico se desplaza.",CP2);
+F5("What happened in schools that started later?",["Lessons became shorter","Teachers were less tired","Students attended more regularly","Parents worked fewer hours"],2,"Mejoró la asistencia.",CP2);
+F5("What do critics suggest?",["Screen use may be part of the problem","Schools should start earlier","Teenagers need less sleep","Accidents are unrelated to sleep"],0,"Señalan el uso de pantallas por la noche.",CP2);
+F5("Why did Maya build the device?",["To win a competition","To help her grandfather","To study electronics","To sell it online"],1,"Quería que su abuelo tomara sus medicinas con seguridad.",CP3);
+F5("What does the device do?",["Orders medicine automatically","Calls a doctor","Says which pill to take and when","Records the user’s voice"],2,"Dice en voz alta el nombre de cada pastilla y la hora.",CP3);
+F5("How does Maya feel about winning?",["Proud that she planned it","Surprised, but happier about her grandfather’s relief","Disappointed with the prize","Eager to build more devices"],1,"El premio fue una sorpresa; lo que más valora es el alivio de su abuelo.",CP3);
+function FL(s,o,a,e,t){FCE.push(["F",s,o,a,e,"Listening",null,t])}
+FL("Why is the woman concerned?",["She forgot the meeting","She will be out of the office","She has too much work"],1,"Dice que estará de viaje con un cliente ese día.","Man: I’ve checked the schedule again and the meeting has moved to Thursday. Woman: Thursday? I’m away that day, visiting a client in Leeds. Man: In that case, I’ll ask whether we can do Friday morning instead.");
+FL("What does the man think about the hotel?",["It is good value","It is too far from the centre","It is noisy"],0,"Dice que cuesta más pero que vale la pena.","Woman: Honestly, I didn’t expect the hotel to be so quiet. Last time we stayed near the station and I hardly slept. Man: Well, it costs a bit more here, but I think it’s worth it.");
+FL("What does the woman suggest?",["Joining a different gym","Trying the classes","Going more often alone"],1,"Le sugiere probar las clases.","Man: I’m thinking of giving up my gym membership. I only went twice last month. Woman: Why don’t you try the classes before you decide? They’re much more fun than lifting weights.");
+FL("What has changed?",["The platform","The departure time","The destination"],0,"El tren sale del andén seis, no del dos.","Announcement: Passengers for the ten fifteen to Manchester are advised that the train will leave from platform six, not platform two. We apologise for any inconvenience.");
+FL("What do the speakers agree about the book?",["The ending was rushed","The story was boring","The characters were weak"],0,"Ambos sienten que el final fue demasiado rápido.","Woman: I loved the book, but the ending disappointed me. Everything happened too quickly. Man: I felt the same, though I thought the characters were brilliant.");
+FL("What does the woman think they should do?",["Repair the printer again","Replace the printer","Stop printing"],1,"Cree que deberían comprar una nueva.","Man: I’m afraid the printer’s out of order again. Woman: Again? That’s the third time this month. I’ll call the technician, but I think we should buy a new one.");
+var LS="Hello everyone, and welcome to the Greenfield Sports Centre. I’d like to tell you about our new summer programme. Classes begin on the fourteenth of June and run for eight weeks. We offer swimming, tennis and yoga. The yoga classes take place every Tuesday evening in the main hall. If you want to join, you must register at reception by the end of May. The cost of the full programme is sixty pounds, but students receive a ten per cent discount.";
+function LG(s,a,e){FCE.push(["F",s,[],a,e,"Listening",null,LS])}
+LG("The centre is called the ___ Sports Centre.",["greenfield"],"Lo dice al inicio.");
+LG("Classes begin on ___ June.",["fourteenth","14th","14","the fourteenth"],"Empiezan el catorce de junio.");
+LG("Yoga classes are held on ___ evenings.",["tuesday","tuesdays"],"Las clases de yoga son los martes por la tarde.");
+LG("You must register by the end of ___.",["may"],"Hay que inscribirse a fines de mayo.");
+LG("The full programme costs ___ pounds.",["sixty","60"],"El programa completo cuesta sesenta libras.");
+F2("He was born ___ 1998.",["in"],"Con años usamos “in”.");
+F2("We have lived here ___ ten years.",["for"],"“For” con una duración.");
+F2("By the time we arrived, the film ___ already started.",["had"],"Past perfect: had + participio.");
+F2("He speaks English ___ well that people think he is British.",["so"],"Estructura: so + adjetivo/adverbio + that.");
+F2("Not only ___ he lose his keys, but he also lost his phone.",["did"],"Inversión después de “not only”: did he lose.");
+F2("I look forward ___ hearing from you.",["to"],"Look forward to + verbo con -ing.");
+F3("The ___ of exercise is clear to everyone. (IMPORTANT)",["importance"],"Sustantivo: importance.");
+F3("He is a very ___ friend. (RELY)",["reliable"],"Adjetivo: reliable.");
+F3("She felt ___ about her mistake. (EMBARRASS)",["embarrassed"],"Participio: embarrassed.");
+F3("The ___ of the guests was late. (ARRIVE)",["arrival"],"Sustantivo: arrival.");
+F3("They live in a ___ village. (BEAUTY)",["beautiful"],"Adjetivo: beautiful.");
+F3("It was a very ___ result. (SURPRISE)",["surprising"],"Adjetivo en -ing: surprising.");
+F4("‘Don’t touch the paint!’ he told us. (NOT)","He told us ___ the paint.",["not to touch"],"Orden indirecta negativa: not to + verbo.");
+F4("I last played chess when I was ten. (SINCE)","I haven’t played chess ___ ten.",["since i was"],"Present perfect + since + pasado.");
+F4("It’s possible that she missed the train. (MAY)","She ___ the train.",["may have missed"],"Posibilidad pasada: may have + participio.");
+F4("My brother was late because of the traffic. (HELD)","My brother ___ by the traffic.",["was held up"],"Phrasal verb pasivo: was held up.");
+F4("He didn’t apologise although he was wrong. (SPITE)","He didn’t apologise ___ wrong.",["in spite of being"],"In spite of + verbo con -ing.");
+F4("Would you like me to carry your bag? (OFFERED)","She ___ my bag.",["offered to carry"],"Offer + to + verbo.");
+var C6="Daniel never planned to become a chef. When he left school, he worked in a bank and hated every minute of it. (1) _____ One evening, he cooked a meal for his flatmates, and their enthusiasm surprised him. (2) _____ Within a year he had left the bank and enrolled in a cooking course. It wasn’t easy, because the other students were much younger and more experienced. (3) _____ Today he runs a small restaurant that is fully booked every weekend. (4) _____";
+var S6=["His only escape from the office was reading recipe books on the train.","That was the moment he realised that cooking could be more than a hobby.","However, his determination soon earned the respect of his teachers.","He says he has never regretted the decision for a single day."];
+S6.forEach(function(s,k){FCE.push(["F","Gap "+(k+1)+": choose the sentence that fits.",S6.slice(),k,"La frase encaja con lo que viene antes y después del espacio.","Parte 6",C6])});
+var C7="A (Tom): I cycle to the hills every weekend, usually alone. The effort clears my head, and I always come back feeling energetic, even after a hard week. B (Lucía): On Saturdays I help at an animal shelter. It’s tiring, but knowing I’m making a difference matters more to me than any hobby I’ve ever had. C (Omar): My garden is small, yet it keeps me busy all year. I enjoy waiting for results, and sharing vegetables with neighbours has helped me make friends. D (Hanna): Every Friday, a group of us meet to play board games. We argue about the rules, laugh a lot, and nobody ever checks their phone.";
+[["Which person likes spending time on their own?",0,"Tom dice que va solo."],["Which person feels they are helping others?",1,"Lucía sabe que hace una diferencia."],["Which person has made friends through their hobby?",2,"Omar hizo amigos compartiendo verduras."],["Which person enjoys friendly arguments?",3,"Hanna discute las reglas y se ríe."],["Which person needs patience to see results?",2,"Omar disfruta esperar los resultados."]].forEach(function(x){FCE.push(["F",x[0],["Tom","Lucía","Omar","Hanna"],x[1],x[2],"Parte 7",C7])});
+var PH=[
+["get up","levantarse","I usually get ___ at seven."],
+["get on with","llevarse bien con","I get ___ my neighbours."],
+["get over","superar (una enfermedad)","She quickly got ___ the flu."],
+["get away","escapar","The thief got ___ through the window."],
+["get back","regresar","We got ___ home at midnight."],
+["take off","despegar; quitarse","The plane takes ___ at six."],
+["take up","empezar un pasatiempo","He took ___ yoga last year."],
+["take after","parecerse a un familiar","She takes ___ her mother."],
+["take over","asumir el control","A new manager took ___ the company."],
+["take back","retirar lo dicho","I’m sorry, I take it ___."],
+["put off","posponer","They put ___ the meeting until Monday."],
+["put on","ponerse (ropa)","Put ___ your coat; it’s cold."],
+["put up with","soportar","I can’t put ___ this noise."],
+["put out","apagar un fuego","Firefighters put ___ the fire."],
+["put away","guardar","Please put your toys ___."],
+["give up","rendirse","Don’t give ___; keep trying."],
+["give in","ceder","After a long argument, he gave ___."],
+["give away","regalar","She gave ___ her old clothes."],
+["give back","devolver algo","Give my pen ___, please."],
+["look after","cuidar","He looks ___ his grandmother."],
+["look for","buscar","I’m looking ___ my keys."],
+["look forward to","esperar con ilusión","I look ___ seeing you."],
+["look up","buscar en un diccionario","Look the word ___ in a dictionary."],
+["look into","investigar","The police are looking ___ the case."],
+["look out","tener cuidado","Look ___! There’s a car coming."],
+["turn on","encender","Turn ___ the light, please."],
+["turn off","apagar un aparato","Turn ___ your phone in the exam."],
+["turn down","rechazar","She turned ___ the job offer."],
+["turn up","aparecer","He turned ___ late for the party."],
+["turn into","convertirse en","The caterpillar turned ___ a butterfly."],
+["turn out","resultar","It turned ___ to be a mistake."],
+["come up with","idear","She came ___ a great idea."],
+["come across","encontrar por casualidad","I came ___ an old photo."],
+["come back","volver","When will he come ___?"],
+["come out","salir publicado","The new film comes ___ next week."],
+["come over","visitar a alguien","Why don’t you come ___ for dinner?"],
+["go on","seguir hablando","Please go ___ with your story."],
+["go out","salir a divertirse","They go ___ every Friday."],
+["go off","sonar una alarma","The alarm went ___ at six."],
+["go through","pasar por una situación","She is going ___ a difficult time."],
+["set off","salir de viaje","We set ___ at dawn."],
+["set up","fundar","They set ___ a small business."],
+["break down","averiarse","The car broke ___ on the motorway."],
+["break up","terminar una relación","They broke ___ last month."],
+["break out","estallar","A fire broke ___ in the kitchen."],
+["bring up","criar","She was brought ___ by her grandparents."],
+["bring about","provocar","The new law brought ___ many changes."],
+["carry on","seguir adelante","Carry ___ reading; I’ll be back soon."],
+["carry out","llevar a cabo","They carried ___ an experiment."],
+["make up","inventar","He made ___ an excuse."],
+["run out of","quedarse sin","We ran ___ of sugar."],
+["run into","encontrarse con alguien","I ran ___ my teacher in town."],
+["find out","descubrir","I found ___ the truth."],
+["work out","resolver un problema","I can’t work ___ the answer."],
+["sort out","arreglar un asunto","We need to sort ___ this problem."],
+["fill in","rellenar un formulario","Fill ___ the form, please."],
+["hand in","entregar un trabajo","Students must hand ___ their essays on Friday."],
+["drop out of","abandonar los estudios","He dropped ___ university."],
+["pick up","recoger a alguien","I’ll pick you ___ at six."],
+["cut down on","reducir el consumo","Doctors say we should cut ___ sugar."]
+];
+PH.forEach(function(p,k){
+ var w=p[0].split(" "),part=w.slice(1).join(" "),o=[1,7,13].map(function(d){return PH[(k+d)%PH.length][1]}),at=k%4,full=p[2].replace("___",part);
+ o.splice(at,0,p[1]);
+ FCE.push(["F","What does “"+p[0]+"” mean?",o,at,"“"+p[0]+"” = "+p[1]+". Ejemplo: "+full,"Phrasal verbs",null,null,p[0]]);
+ FCE.push(["F",p[2],[],[part],"“"+p[0]+"” = "+p[1]+". Frase completa: "+full,"Phrasal verbs","Verbo: "+w[0]+". Significado: "+p[1]+". Escribe la partícula.",null,p[0]]);
+});
+IRR.forEach(function(r){var p=r[0].split(" / ");
+ FCE.push(["F","Past simple of “"+p[0]+"” ("+r[1]+")",[],p[1].split(", "),"Pasado de "+p[0]+": "+p[1]+".","Verbos irregulares"]);
+ FCE.push(["F","Past participle of “"+p[0]+"” ("+r[1]+")",[],[p[2]],"Participio de "+p[0]+": "+p[2]+".","Verbos irregulares"]);
+});
+PREP.forEach(function(r){var w=r[0].split(" "),pr=w[w.length-1];
+ FCE.push(["F",r[2].replace(new RegExp("\\b"+pr+"\\b"),"___"),[],[pr],"“"+r[0]+"” = "+r[1]+".","Preposiciones","Escribe la preposición. Significado: "+r[1]]);
+});
+F1("Please ___ your mobile phones off during the exam.",["turn","put","take","set"],0,"Phrasal verb: turn off.");
+F1("She has a very ___ job; she works long hours.",["demanding","enjoyable","relaxing","convenient"],0,"“Demanding” = que exige mucho.");
+F1("I’m not ___ in football; I prefer swimming.",["keen","fond","interested","pleased"],2,"Se dice interested in.");
+F1("The doctor advised him to cut ___ on salt.",["down","off","out","away"],0,"Phrasal verb: cut down on.");
+F1("It was ___ of you to help me with my homework.",["kind","pleasant","friendly","helpful"],0,"Estructura: kind of you.");
+F1("They have ___ a lot of progress this term.",["done","made","taken","given"],1,"Colocación: make progress.");
+F1("The film was based ___ a true story.",["on","in","at","from"],0,"Se dice based on.");
+F1("He gave a ___ speech at the wedding that made everyone laugh.",["funny","fun","humour","laugh"],0,"“Funny” = gracioso.");
+F1("The shop assistant ___ me the wrong change.",["gave","told","paid","sold"],0,"Colocación: give change.");
+F1("Prices have gone ___ dramatically since last year.",["up","over","above","high"],0,"Phrasal verb: go up.");
+F1("Could you ___ me a lift to the station?",["give","make","do","bring"],0,"Expresión: give someone a lift.");
+F1("As soon as he got home, he ___ off his shoes.",["took","put","kept","made"],0,"Phrasal verb: take off.");
+F2("I’d rather you ___ tell anyone about it.",["didn't","did not"],"“I’d rather + sujeto” va con pasado.");
+F2("She wishes she ___ more time to study.",["had"],"Deseo sobre el presente: wish + pasado.");
+F2("It’s the first time I ___ ever flown.",["have"],"“The first time” va con present perfect.");
+F2("___ you like some tea?",["would"],"Ofrecimiento: Would you like…?");
+F2("She worked hard in ___ to pass the exam.",["order"],"Expresión: in order to.");
+F2("The man ___ car was stolen called the police.",["whose"],"“Whose” indica posesión.");
+F2("I haven’t finished my homework ___.",["yet"],"“Yet” va en negativas con present perfect.");
+F2("There was ___ a lot of noise that I couldn’t sleep.",["such"],"Such + a lot of + sustantivo.");
+F2("If he had ___ harder, he would have passed.",["studied"],"Tercer condicional: had + participio.");
+F2("Why don’t you ___ a break?",["take"],"Colocación: take a break.");
+F2("I’d like to thank everyone ___ helped me.",["who","that"],"Pronombre relativo para personas.");
+F2("She’s afraid ___ flying.",["of"],"Se dice afraid of.");
+F3("The ___ of the new library was celebrated. (OPEN)",["opening"],"Sustantivo: opening.");
+F3("He is known for his ___ to detail. (ATTEND)",["attention"],"Sustantivo: attention.");
+F3("Their ___ made the project a success. (COOPERATE)",["cooperation"],"Sustantivo: cooperation.");
+F3("It was ___ to find a seat. (POSSIBLE)",["impossible"],"Prefijo im- delante de p.");
+F3("She has a lot of ___ in her abilities. (CONFIDE)",["confidence"],"Sustantivo: confidence.");
+F3("The ___ was too heavy to lift. (EQUIP)",["equipment"],"Sustantivo incontable: equipment.");
+F3("We were ___ by the speed of the service. (IMPRESS)",["impressed"],"Participio: impressed.");
+F3("He answered the question ___. (HONEST)",["honestly"],"Adverbio: honestly.");
+F3("Their ___ to the plan surprised me. (OPPOSE)",["opposition"],"Sustantivo: opposition.");
+F3("This is a ___ solution to the problem. (PRACTISE)",["practical"],"Adjetivo: practical.");
+F3("I have no ___ of moving abroad. (INTEND)",["intention"],"Sustantivo: intention.");
+F3("She spoke ___ about her trip. (ENTHUSIASM)",["enthusiastically"],"Adverbio: enthusiastically.");
+F4("I’m sure he didn’t forget. (CAN’T)","He ___ forgotten.",["can't have","cannot have"],"Deducción negativa en el pasado: can’t have + participio.");
+F4("She is too young to drive. (OLD)","She isn’t ___ drive.",["old enough to"],"Adjetivo + enough + to.");
+F4("We’ll start when you’re ready. (AS)","We’ll start ___ you’re ready.",["as soon as"],"As soon as = tan pronto como.");
+F4("He started working here ten years ago. (FOR)","He ___ ten years.",["has worked here for","has been working here for"],"Present perfect con for.");
+F4("‘Don’t forget to call me,’ she said to me. (REMINDED)","She ___ her.",["reminded me to call"],"Remind + persona + to + verbo.");
+F4("The meeting was cancelled because of the rain. (CALLED)","They ___ because of the rain.",["called off the meeting"],"Phrasal verb: call off.");
+F4("I prefer tea to coffee. (RATHER)","I’d ___ coffee.",["rather have tea than"],"Would rather + verbo base + than.");
+F4("It’s my first visit to Rome. (BEEN)","I ___ Rome before.",["have never been to","haven't been to","have not been to"],"Present perfect: have never been to.");
+FCE.forEach(function(q){Q.push(q)});
+Q.forEach(function(q){if(q[2].length){var c=q[2][q[3]];q[2]=shuf(q[2]);q[3]=q[2].indexOf(c)}});
+var FMT=[
+["Cuatro pruebas","Reading and Use of English, Writing, Listening y Speaking. La nota final suma las cuatro."],
+["Reading and Use of English: 1 h 15 min","7 partes y 52 preguntas. Partes 1 a 4: gramática y vocabulario. Partes 5 a 7: comprensión de lectura."],
+["Partes 1 a 4","P1: elegir la palabra que encaja (8). P2: escribir la palabra que falta (8). P3: formar una palabra (8). P4: reescribir la frase con una palabra clave (6; vale hasta 2 puntos cada una)."],
+["Partes 5 a 7","P5: texto con preguntas de opción múltiple (6). P6: frases quitadas de un texto (6). P7: unir preguntas con secciones de uno o varios textos (10)."],
+["Writing: 1 h 20 min","P1: ensayo obligatorio. P2: eliges una tarea entre artículo, email o carta, informe o reseña. Cada una de 140 a 190 palabras."],
+["Cómo califican el Writing","Cuatro criterios, hasta 5 puntos cada uno: Content (cumples la tarea), Communicative Achievement (tono y formato), Organisation (orden y conectores) y Language (vocabulario y gramática)."],
+["Listening: unos 40 min","4 partes y 30 preguntas; cada audio se oye dos veces. P1: ocho extractos cortos con 3 opciones. P2: completar frases (10). P3: unir hablantes con ideas (5). P4: entrevista con opción múltiple (7)."],
+["Speaking: 14 min","Con otro candidato y dos examinadores. P1: entrevista. P2: hablas un minuto sobre fotos. P3: tarea en pareja. P4: conversación sobre el tema."],
+["Ortografía","En las partes 2, 3 y 4 la ortografía debe ser correcta. Usa un solo inglés (británico o americano) y mantenlo."],
+["Cómo se da la nota","Grado A (180 a 190): nivel C1. Grados B (173 a 179) y C (160 a 172): nivel B2. De 140 a 159: certificado de nivel B1. Menos de 140: sin certificado."],
+["Distribución del tiempo (guía)","Partes 1 a 3: unos 5 a 8 minutos cada una. Parte 4: unos 10. Partes 5 a 7: unos 35 en total. Deja 5 minutos para revisar."]
+];
+var WRI=[
+["Ensayo (Parte 1, obligatorio)","Estructura: introducción, dos ideas con razones y ejemplos, tu propia idea y conclusión. Registro formal, 140 a 190 palabras.","In my opinion… / On the one hand… On the other hand… / In addition… / To sum up…"],
+["Email o carta","Formal: Dear Sir or Madam / Yours faithfully. Informal: Dear Anna / Best wishes. Responde a todos los puntos del texto de la tarea.","I am writing to… / I would be grateful if… / I look forward to hearing from you."],
+["Informe (report)","Usa encabezados: Introduction, Findings, Recommendations. Estilo objetivo y claro, sin lenguaje coloquial.","The aim of this report is to… / It is recommended that…"],
+["Reseña (review)","Presenta qué es, describe lo mejor y lo peor, da tu opinión y recomienda a quién le gustaría.","It is well worth seeing / I would recommend it to…"],
+["Artículo (article)","Título atractivo, tono ameno, preguntas al lector y una conclusión que invite a pensar.","Have you ever wondered…? / Believe it or not…"],
+["Conectores útiles","Contraste: however, although, despite. Adición: moreover, in addition. Causa: because of, due to. Resultado: therefore, as a result.",""],
+["Errores típicos del español","I agree (no “I am agree”). People are (no “people is”). Actually significa “en realidad”, no “actualmente”. Say/tell: tell someone, say something. Evita “more better”.",""],
+["Lista antes de entregar","¿Respondí todos los puntos? ¿Tono adecuado? ¿Párrafos claros con conectores? ¿Entre 140 y 190 palabras? ¿Revisé ortografía y tiempos verbales?",""]
+];
+var WTASK=[
+["Ensayo 1","Some people say that young people spend too much time on their phones. Write an essay giving your opinion. Discuss: 1. school work 2. friendships 3. your own idea.","Escribe 140 a 190 palabras en registro formal."],
+["Ensayo 2","Is it better to live in a big city or in a small town? Write an essay discussing: 1. job opportunities 2. quality of life 3. your own idea.","Usa dos conectores de contraste."],
+["Ensayo 3","Should students wear uniforms at school? Write an essay discussing: 1. appearance 2. cost 3. your own idea.","Termina con una conclusión clara."],
+["Email","You have received an email from an English friend who is coming to visit your city. Write a reply with advice on what to see, what to eat and what to bring.","Tono informal, 140 a 190 palabras."],
+["Carta formal","You saw an advertisement for a summer volunteer job abroad. Write a letter of application explaining why you are suitable.","Empieza con Dear Sir or Madam y termina con Yours faithfully."],
+["Artículo","Write an article for a student magazine called ‘A place that changed my life’.","Usa una pregunta retórica al inicio."],
+["Informe","Your college wants to improve its sports facilities. Write a report suggesting two improvements and explaining why.","Usa encabezados y la forma it is recommended that."],
+["Reseña","Write a review of a film or series that you have enjoyed recently. Say what it is about and who would like it.","Incluye una opinión personal y una recomendación."]
+];
+var SPK=[
+["Parte 1: entrevista (2 min)","Preguntas sobre ti: dónde vives, tus estudios o trabajo, tus gustos. Responde con 2 o 3 frases, no con una sola palabra.","I’m originally from… / At the moment I’m… / What I enjoy most is…"],
+["Parte 2: fotos (1 min por turno)","Compara las dos fotos y responde la pregunta, sin describirlas una por una. Luego reacciona en 30 segundos a la foto de tu compañero.","Both pictures show… / In contrast… / This one looks… / I’d say they are probably…"],
+["Parte 3: tarea en pareja (2 min + 1 min)","Conversa con tu compañero, pregúntale su opinión y lleguen a una decisión juntos.","What do you think? / I see what you mean, but… / Let’s go for… / Shall we agree on…?"],
+["Parte 4: conversación (4 min)","Preguntas más generales sobre el tema. Da tu opinión con razones y ejemplos.","Personally, I believe… / The main reason is… / For instance… / That’s a good point."],
+["Si no sabes una palabra","Explícala con otras palabras y sigue hablando. No te quedes en silencio.","It’s a kind of… / It’s something you use for… / I can’t remember the word, but…"],
+["Cómo calificarán","Gramática y vocabulario, manejo del discurso, pronunciación y comunicación en la interacción. Se evalúa tu propio desempeño, no el de tu compañero.",""]
+];
+var SQ=[
+["Parte 1: preguntas","Where are you from? What do you like about your town? What do you do in your free time? What are your plans for next year? Tell me about a place you like.",""],
+["Parte 2: fotos A","Compare the photos of two people studying: one in a library, one at home. Why might they have chosen to study there? How do they feel?","Habla un minuto."],
+["Parte 2: fotos B","Compare two photos of people travelling: one by train, one by car. What are the advantages of each?","Habla un minuto."],
+["Parte 2: fotos C","Compare two photos of people celebrating: at a party and at a family dinner. How are they enjoying themselves?","Habla un minuto."],
+["Parte 3: tarea","Here are some things that can help people learn a language. Talk about how useful each one is, then decide which two are most important: films, travelling, classes, apps, books.","Dos minutos de conversación y uno para decidir."],
+["Parte 4: preguntas","Do you think everyone should learn a foreign language? Why? / Is it better to study alone or in a group? / How has technology changed the way we learn? / Would you like to study abroad? Why?",""]
+];
+function ref(t,s,R,b){
+ stop();mode="ref";
+ app.innerHTML='<div class="hero"><h1>'+t+'</h1><p>'+s+'</p></div>'+R.map(function(r){return '<div class="card gd"><b>'+esc(r[0])+'</b><p>'+esc(r[1])+'</p>'+(r[2]?'<p class="mute">'+esc(r[2])+'</p>':'')+'</div>'}).join("")+'<div class="row"><button class="btn" id="back">Volver</button></div>';
+ document.getElementById("back").onclick=function(){if(b==="PH")phHub();else sub(b||"estudiar")};
+}
+function norm(s){return String(s).toLowerCase().replace(/’/g,"'").replace(/[.,!?£]/g,"").replace(/\s+/g," ").trim()}
+function chk(q,a){return q[2].length?a===q[3]:q[3].some(function(x){return norm(x)===norm(a||"")})}
+function right(q){return q[2].length?q[2][q[3]]:q[3][0]}
+function shown(q,a){return a===undefined||a===""?"sin responder":q[2].length?q[2][a]:a}
+function blind(){return mode==="sim"||mode==="exam"||mode==="fsim"||mode==="final"}
+function subm(){var t=document.getElementById("ty");if(!t||t.disabled)return;var v=t.value.trim();if(!v&&!blind())return;t.disabled=true;var c=document.getElementById("ck");if(c)c.style.display="none";pick(v,[])}
+function fq(p){var r=[];Q.forEach(function(q,n){if(q[0]==="F"&&q[5]===p)r.push(n)});return r}
+function fsub(){
+ var n=Q.filter(function(q){return q[0]==="F"}).length;
+ app.innerHTML='<div class="hero"><div class="chips"><span class="chip f">B2 First</span></div><h1>Cambridge First</h1><p>Práctica original en el mismo formato del examen.</p></div><div class="modes"><h2>Conoce el examen</h2>'+M("FM","Formato y notas","Las cuatro pruebas, sus partes, tiempos y cómo dan la nota.")+'<h2>Reading and Use of English</h2>'+M("F1","Parte 1: elige la palabra","Vocabulario y colocaciones. "+fq("Parte 1").length+" preguntas.")+M("F2","Parte 2: la palabra que falta","Escribe una sola palabra. "+fq("Parte 2").length+" preguntas.")+M("F3","Parte 3: formación de palabras","Escribe la forma correcta. "+fq("Parte 3").length+" preguntas.")+M("F4","Parte 4: transformaciones","Reescribe con la palabra clave. "+fq("Parte 4").length+" preguntas.")+M("F5","Parte 5: lectura","Textos con opción múltiple. "+fq("Parte 5").length+" preguntas.")+'<h2>Listening</h2>'+M("FL","Listening con audio","Escucha con la voz del celular, respuestas de opción y escritas. "+fq("Listening").length+" preguntas.")+'<h2>Writing y Speaking</h2>'+M("FW","Writing: guía","Tipos de texto, estructura y frases útiles.")+M("WR","Writing: escribe y revisa","Mínimo 200 palabras, temas que cambian y revisión automática.")+M("FT","Writing: temas para practicar","8 tareas al estilo del examen.")+M("FS","Speaking: guía","Las 4 partes y frases útiles.")+M("FP","Speaking: preguntas","Preguntas y fotos para practicar con alguien.")+'<h2>Retos</h2>'+M("FX","Simulacro Cambridge","39 preguntas de Reading and Use of English en 35 minutos.")+M("FA","Todas las preguntas Cambridge",n+" preguntas en orden aleatorio.")+'</div><div class="row"><button class="btn alt" id="back">Volver al inicio</button></div>';
+ bind();
+}
+function fgo(m){
+ var P={F1:"Parte 1",F2:"Parte 2",F3:"Parte 3",F4:"Parte 4",F5:"Parte 5",FL:"Listening"};
+ if(P[m])start("lvl",shuf(fq(P[m])));
+ else if(m==="FX")start("fsim",sample(fq("Parte 1"),8).concat(sample(fq("Parte 2"),8),sample(fq("Parte 3"),8),sample(fq("Parte 4"),6),sample(fq("Parte 5"),9)),2100);
+ else if(m==="FA")start("lvl",shuf(Q.map(function(q,n){return n}).filter(function(n){return Q[n][0]==="F"})));
+ else if(m==="FM")ref("El examen Cambridge First","Cómo es, qué partes tiene y cómo dan la nota.",FMT);
+ else if(m==="FW")ref("Writing: guía","Qué escribir y cómo organizarlo.",WRI);
+ else if(m==="FT")ref("Writing: temas para practicar","Escríbelos en papel o en un documento y revisa con la lista.",WTASK,"practicar");
+ else if(m==="FS")ref("Speaking: guía","Las cuatro partes y frases para usar.",SPK);
+ else if(m==="FP")ref("Speaking: preguntas","Practica en voz alta con un compañero.",SQ,"practicar");
+}
+var _sub=sub;sub=function(sec){if(sec==="fce")return fsub();return _sub(sec)};
+Object.assign(IC,{fce:"🎓",FM:"📋",F1:"1",F2:"2",F3:"3",F4:"4",F5:"5",FL:"🎧",FW:"✍️",FT:"📝",FS:"🗣️",FP:"💬",FX:"🏁",FA:"🏃"});
+LV.A="Gramática básica";LV.B="Gramática B2 (intermedio)";LV.C="Gramática B2 (avanzado)";
+var AFF=[["Prefijos negativos","un- (unhappy), in-/im-/il-/ir- (incorrect, impossible, illegal, irregular), dis- (dislike), mis- (misunderstand).","possible → impossible"],["Otros prefijos","re- (otra vez): rewrite. over-: overwork. under-: underestimate. pre-: pre-paid.",""],["Sustantivos","-ion/-ation (decide → decision), -ment (develop → development), -ness (kind → kindness), -ity (able → ability), -ance/-ence (important → importance), -er/-or/-ist para personas (teacher, actor, tourist).",""],["Adjetivos","-ful (useful), -less (useless), -able/-ible (believable), -ous (famous), -ive (effective), -al (industrial), -ic (economic), -y (rainy).",""],["Adverbios","Adjetivo + -ly: careful → carefully. Ojo: happy → happily; good → well.",""],["Verbos","-ise/-ize (modern → modernise), -en (wide → widen), en- (courage → encourage).",""],["Trucos para la Parte 3","Decide primero si falta sustantivo, adjetivo, adverbio o verbo. Mira si necesita plural o un prefijo negativo. Revisa la ortografía.",""]];
+var UOE=[["Parte 1","Lee todo el texto antes de elegir. Piensa en colocaciones (make a decision) y phrasal verbs. Prueba cada opción en la frase.",""],["Parte 2","Siempre es una sola palabra. Suele ser un artículo, preposición, auxiliar, pronombre o conector (although, which, so, such).",""],["Parte 3","Decide qué tipo de palabra falta y cambia la palabra dada. Puede necesitar prefijo y sufijo a la vez.",""],["Parte 4","Usa la palabra clave sin cambiarla y escribe entre dos y cinco palabras. Cada respuesta puede dar hasta 2 puntos: hay dos partes que cuidar.",""],["Parte 5","Lee las preguntas antes del texto. Subraya donde está la respuesta. Descarta opciones que no digan exactamente lo mismo.",""],["Parte 6","Mira lo que hay antes y después del espacio: pronombres (this, they), conectores (however) y referencias de tiempo.",""],["Parte 7","Busca palabras clave en las preguntas. Los textos usan sinónimos, no las mismas palabras.",""]];
+var COL=[["make","a decision, a mistake, progress, a complaint, an effort, money","make a mistake"],["do","homework, the shopping, someone a favour, your best, business","do someone a favour"],["take","a photo, a break, part in, place, advantage of, care of","take advantage of"],["have","a look, a rest, a shower, a chat, fun, a word with","have a word with"],["pay / give / keep","pay attention, give advice, keep in touch, keep a secret",""],["Phrasal verbs frecuentes","carry on, find out, look into, turn out, set off, get over","It turned out to be true."]];
+var _fgo=fgo;
+fgo=function(m){
+ var P6=fq("Parte 6"),P7=fq("Parte 7"),all=[];Q.forEach(function(q,n){if(q[0]==="F")all.push(n)});
+ if(m==="F6")start("lvl",shuf(P6));
+ else if(m==="F7")start("lvl",shuf(P7));
+ else if(m==="FI")start("lvl",shuf(fq("Verbos irregulares").concat(fq("Preposiciones"))));
+ else if(m==="FR")start("lvl",sample(all,10),360);
+ else if(m==="FX")start("fsim",sample(fq("Parte 1"),8).concat(sample(fq("Parte 2"),8),sample(fq("Parte 3"),8),sample(fq("Parte 4"),6),sample(fq("Parte 5"),6),P6,P7),3900);
+ else if(m==="FY")start("fsim",shuf(fq("Listening")),900);
+ else if(m==="FQ1")start("exam",sample(fq("Parte 1"),4).concat(sample(fq("Parte 2"),4),sample(fq("Parte 3"),4),sample(fq("Parte 4"),3)),900);
+ else if(m==="FQ2")start("exam",sample(fq("Parte 5"),3).concat(P6,sample(P7,3)),900);
+ else if(m==="FQ3")start("exam",shuf(fq("Listening")),900);
+ else if(m==="FF")ref("Formación de palabras","Prefijos y sufijos para la Parte 3.",AFF);
+ else if(m==="FU")ref("Estrategias por parte","Cómo atacar Reading and Use of English.",UOE);
+ else if(m==="FC")ref("Colocaciones","Palabras que se combinan siempre.",COL);
+ else _fgo(m);
+};
+sub=function(sec){
+ var T={estudiar:["Estudiar","Todo lo que necesitas para el Cambridge First."],practicar:["Practicar","Con explicación después de cada respuesta."],prueba:["Prueba","Prueba rápida con tiempo. Se aprueba con 70%."],simulacro:["Simulacro","El examen final, con tiempo proporcional al real. No muestra respuestas hasta el final."]}[sec];
+ var h='<div class="hero"><div class="chips"><span class="chip f">Cambridge B2 First</span></div><h1>'+T[0]+'</h1><p>'+T[1]+'</p></div><div class="modes">',n=function(p){return fq(p).length+" preguntas"};
+ if(sec==="estudiar")h+='<h2>El examen</h2>'+M("FM","Formato y notas","Las cuatro pruebas, sus partes y cómo dan la nota.")+M("FU","Estrategias por parte","Cómo atacar Reading and Use of English.")+M("PLAN","Plan de estudio de 4 semanas","Qué estudiar cada semana.")+'<h2>Gramática y vocabulario</h2>'+M("guia","Guía de gramática","Reglas y ejemplos con nivel B2.")+M("FF","Formación de palabras","Prefijos y sufijos para la Parte 3.")+M("irr","Verbos irregulares","24 verbos con pasado y participio.")+M("PH","Phrasal verbs","60 por grupos, tarjetas con seguimiento y quizzes.")+M("prep","Preposiciones frecuentes","Palabra + preposición que van juntas.")+M("FC","Colocaciones","make, do, take, have y más.")+M("cards","Tarjetas de vocabulario","Palabras, expresiones y phrasal verbs.")+M("voz","Vocabulario con voz","Escucha y practica la pronunciación.")+'<h2>Writing y Speaking</h2>'+M("FW","Writing: guía","Tipos de texto, estructura y frases útiles.")+M("FS","Speaking: guía","Las 4 partes y frases para usar.")+M("tips","Consejos para el examen","Antes y durante la prueba.");
+ if(sec==="practicar")h+='<h2>Reading and Use of English</h2>'+M("F1","Parte 1: elige la palabra",n("Parte 1"))+M("F2","Parte 2: la palabra que falta",n("Parte 2"))+M("F3","Parte 3: formación de palabras",n("Parte 3"))+M("F4","Parte 4: transformaciones",n("Parte 4"))+M("F5","Parte 5: lectura",n("Parte 5"))+M("F6","Parte 6: frases que faltan",n("Parte 6"))+M("F7","Parte 7: unir con el texto",n("Parte 7"))+M("FI","Verbos irregulares y preposiciones",(fq("Verbos irregulares").length+fq("Preposiciones").length)+" preguntas")+'<h2>Listening, Writing y Speaking</h2>'+M("FL","Listening con audio",n("Listening")+", con la voz del celular.")+M("WR","Writing: escribe y revisa","Mínimo 200 palabras, temas que cambian y revisión automática.")+M("FT","Writing: temas para practicar","8 tareas al estilo del examen.")+M("FP","Speaking: preguntas","Preguntas y fotos para practicar con alguien.")+'<h2>Más práctica</h2>'+M("B",LV.B,range("B").length+" preguntas")+M("C",LV.C,range("C").length+" preguntas")+M("vq","Quiz de vocabulario","10 palabras al azar.")+M("vall","Todo el vocabulario",range("V").length+" palabras.")+'<h2>Phrasal verbs</h2>'+M("PH","Phrasal verbs","Grupos, tarjetas y quizzes.")+'<h2>Retos</h2>'+M("FR","Contrarreloj Cambridge","10 preguntas en 6 minutos.")+M("FA","Maratón Cambridge","Todas las preguntas Cambridge en orden aleatorio.")+M("miss","Repaso de errores",user.missed.length?("Practica las "+user.missed.length+" que fallaste."):"Aparece cuando falles alguna pregunta.",!user.missed.length);
+ if(sec==="prueba")h+=M("FQ1","Prueba de Use of English","15 preguntas de las partes 1 a 4, en 15 minutos.")+M("FQ2","Prueba de lectura","10 preguntas de las partes 5, 6 y 7, en 15 minutos.")+M("FQ3","Prueba de Listening","11 preguntas con audio, en 15 minutos.");
+ if(sec==="simulacro")h+=M("FX","Simulacro Reading and Use of English","45 preguntas de las partes 1 a 7 en 65 minutos. Distintas cada vez.")+M("FY","Simulacro de Listening","11 preguntas con audio en 15 minutos.");
+ app.innerHTML=h+'</div><div class="row"><button class="btn alt" id="back">Volver al inicio</button></div>';
+ bind();
+};
+Object.assign(IC,{FU:"🧭",FF:"🧬",FC:"🔗",F6:"6",F7:"7",FR:"⚡",FQ1:"✅",FQ2:"📖",FQ3:"🎧",FY:"🎧"});
+var TM={},TI={},_stop=stop;
+stop=function(){_stop();for(var k in TI){clearInterval(TI[k])}TI={}};
+function bookCalc(g){
+ var mx=[8,8,8,12,12,12,10],o={},s=0,any=false,e=function(v){return v!==""&&v!=null},c=function(v,m){return Math.max(0,Math.min(m,+v||0))};
+ mx.forEach(function(m,k){var v=g("b"+k);if(e(v)){any=true;s+=c(v,m)}});
+ o.rue=any?Math.round(s/70*100):null;
+ var l=g("bl");o.lis=e(l)?Math.round(c(l,30)/30*100):null;
+ var a=g("bw1"),b=g("bw2");o.wri=(e(a)||e(b))?Math.round((c(a,20)+c(b,20))/40*100):null;
+ var r=[o.rue,o.lis,o.wri].filter(function(x){return x!==null});
+ o.avg=r.length?Math.round(r.reduce(function(x,y){return x+y},0)/r.length):null;
+ return o;
+}
+function band(p){return p>=80?"nivel de nota A":p>=70?"nivel de nota B":p>=60?"nivel de nota C":"todavía por debajo de B2"}
+function bookHist(t){
+ var H=((user.books||{})[t]||[]).slice(-5).reverse();
+ if(!H.length)return '<p class="mute">Aún no has guardado intentos de este test.</p>';
+ return H.map(function(x){return '<div class="rev"><b>'+esc(x.d)+'</b><br>Reading and Use of English: '+(x.rue===null?"-":x.rue+"%")+', Listening: '+(x.lis===null?"-":x.lis+"%")+', Writing: '+(x.wri===null?"-":x.wri+"%")+'</div>'}).join("");
+}
+function timerCard(k,label,secs){
+ if(TM[k]===undefined)TM[k]=secs;
+ return '<div class="card" style="margin-bottom:12px"><b>'+label+'</b><div class="word" id="tm_'+k+'" aria-live="off">'+fmt(TM[k])+'</div><div class="row" style="margin-top:0"><button class="btn" data-t="'+k+'" data-a="go">Iniciar</button><button class="btn alt" data-t="'+k+'" data-a="pause">Pausar</button><button class="btn alt" data-t="'+k+'" data-a="reset" data-s="'+secs+'">Reiniciar</button></div></div>';
+}
+function bookHome(){
+ stop();mode="libro";user.books=user.books||{};
+ var h='<div class="hero"><div class="chips"><span class="chip f">Examen libro</span></div><h1>Examen libro</h1><p>Resuelve un test de tu libro con el tiempo real y anota aquí tus resultados.</p></div><div class="modes">';
+ for(var t=1;t<=4;t++){var H=user.books[t]||[],l=H[H.length-1];h+=M("BK"+t,"Test "+t,l?("Último intento: "+l.d+", "+H.length+(H.length===1?" intento":" intentos")):"Sin intentos todavía.")}
+ app.innerHTML=h+'</div><div class="row"><button class="btn alt" id="back">Volver al inicio</button></div>';
+ bind();
+}
+function bookTest(t){
+ stop();mode="libro";user.books=user.books||{};TM={};
+ var N=["Parte 1 (máx 8)","Parte 2 (máx 8)","Parte 3 (máx 8)","Parte 4, puntos (máx 12)","Parte 5, puntos (máx 12)","Parte 6, puntos (máx 12)","Parte 7 (máx 10)"],mx=[8,8,8,12,12,12,10];
+ var inp=function(id,label,m){return '<div><label for="'+id+'">'+label+'</label><input id="'+id+'" type="number" inputmode="numeric" min="0" max="'+m+'"></div>'};
+ var h='<div class="hero"><div class="chips"><span class="chip f">Examen libro</span></div><h1>Test '+t+'</h1><p>Hazlo en tu libro. Usa los cronómetros y anota abajo tu puntaje.</p></div><h2>Cronómetros</h2>'+timerCard("rue","Reading and Use of English (75 min)",4500)+timerCard("wri","Writing (80 min)",4800)+timerCard("lis","Listening (unos 40 min)",2400)+'<h2>Tu resultado</h2><div class="card"><p class="mute">Compara con la clave del libro. Deja en blanco lo que no hiciste.</p><b>Reading and Use of English</b><div class="nums">';
+ N.forEach(function(n,k){h+=inp("b"+k,n,mx[k])});
+ h+='</div><b>Listening</b><div class="nums">'+inp("bl","Aciertos (máx 30)",30)+'</div><b>Writing</b><div class="nums">'+inp("bw1","Tarea 1, autoevaluación (máx 20)",20)+inp("bw2","Tarea 2, autoevaluación (máx 20)",20)+'</div><p class="mute">En Writing, puntúate de 0 a 5 en Content, Communicative Achievement, Organisation y Language (4 criterios por tarea).</p><button class="btn" id="bc">Calcular y guardar</button><div id="br" aria-live="polite"></div></div><h2>Historial del Test '+t+'</h2><div class="card" id="bh">'+bookHist(t)+'</div><div class="row"><button class="btn alt" id="back">Volver</button><button class="btn alt" id="wl">Criterios de Writing</button></div>';
+ app.innerHTML=h;
+ app.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){
+  var k=b.dataset.t,a=b.dataset.a,d=document.getElementById("tm_"+k);
+  if(a==="go"){if(TI[k])return;TI[k]=setInterval(function(){TM[k]--;d.textContent=fmt(Math.max(TM[k],0));if(TM[k]<=0){clearInterval(TI[k]);delete TI[k];d.textContent="¡Tiempo!";try{navigator.vibrate&&navigator.vibrate(400)}catch(e){}}},1000)}
+  else{clearInterval(TI[k]);delete TI[k];if(a==="reset"){TM[k]=+b.dataset.s;d.textContent=fmt(TM[k])}}
+ }});
+ document.getElementById("bc").onclick=function(){
+  var o=bookCalc(function(id){return document.getElementById(id).value}),r=document.getElementById("br");
+  if(o.avg===null){r.innerHTML='<p style="color:var(--bad)">Escribe al menos un puntaje.</p>';return}
+  user.books[t]=(user.books[t]||[]).concat([{d:new Date().toLocaleDateString("es-PE"),rue:o.rue,lis:o.lis,wri:o.wri}]).slice(-10);save();
+  r.innerHTML='<div class="res" style="margin-top:14px"><div>Reading and Use of English<br><b>'+(o.rue===null?"-":o.rue+"%")+'</b></div><div>Listening<br><b>'+(o.lis===null?"-":o.lis+"%")+'</b></div><div>Writing<br><b>'+(o.wri===null?"-":o.wri+"%")+'</b></div></div><p><b>Estimación: '+band(o.avg)+'</b> ('+o.avg+'% de promedio)</p><p class="mute">Es orientativa y no incluye Speaking. La nota real la da Cambridge.</p>';
+  document.getElementById("bh").innerHTML=bookHist(t);
+ };
+ document.getElementById("back").onclick=bookHome;
+ document.getElementById("wl").onclick=function(){ref("Writing: criterios","Cómo te calificarán y qué revisar antes de entregar.",[FMT[5],WRI[7]],"libro")};
+}
+var _sub2=sub;sub=function(sec){if(sec==="libro")return bookHome();return _sub2(sec)};
+Object.assign(IC,{libro:"📕",BK1:"1",BK2:"2",BK3:"3",BK4:"4"});
+var PHT=[["Aprende en grupos pequeños","Cinco al día rinden más que sesenta de golpe. Repásalos al día siguiente y a la semana.",""],["Estudia por verbo base","Los grupos (get, take, put, look, turn…) muestran cómo cambia el significado con cada partícula.",""],["Las partículas tienen una idea propia","up: completar o aumentar. down: reducir. out: salir o agotarse. off: separar o empezar. on: continuar. away: alejar. back: regresar o devolver. in: entrar o ceder. over: repasar o recuperar.","Ejemplo: cut down, run out, set off, carry on"],["Aprende frases, no listas","Memoriza la frase completa y escribe una propia con cada uno. Lo que usas, lo recuerdas.",""],["Separables e inseparables","Con muchos puedes poner el objeto en medio: turn the light on. Con un pronombre siempre va en medio: turn it on, nunca turn on it.",""],["Mira el contexto","Si no conoces el phrasal verb, piensa en la partícula y en la situación. Muchas veces se deduce.",""],["Dónde aparecen en el examen","En las partes 1 y 4 de Use of English, en las lecturas y en el Speaking. Dominarlos sube tu nota en todas.",""],["Rutina diaria","Abre un grupo, marca las que ya sabes con las tarjetas y haz el quiz de ese grupo.",""]];
+var PLAN=[["Semana 1: phrasal verbs y Parte 1","Cinco phrasal verbs al día con tarjetas. Practica la Parte 1 y las colocaciones.",""],["Semana 2: gramática y Partes 2 y 4","Repasa la guía de gramática y practica las Partes 2 y 4 (palabra que falta y transformaciones).",""],["Semana 3: palabras y lectura","Estudia formación de palabras y haz la Parte 3. Practica las partes 5, 6 y 7.",""],["Semana 4: Listening y simulacros","Haz Listening con audio y los simulacros. Revisa tus errores cada día.",""],["Todas las semanas","Un texto de Writing y una sesión de Speaking en voz alta. Vocabulario con voz, 10 minutos.",""],["Antes del examen","Haz el Examen final completo y repasa los errores. Duerme bien la noche anterior.",""]];
+function phQs(list){var s={};list.forEach(function(p){s[p[0]]=1});return Q.map(function(q,n){return n}).filter(function(n){return Q[n][8]&&s[Q[n][8]]})}
+function phHub(){
+ stop();mode="ph";user.phk=user.phk||{};
+ var gs={},kn=PH.filter(function(p){return user.phk[p[0]]}).length;
+ PH.forEach(function(p){var b=p[0].split(" ")[0];(gs[b]=gs[b]||[]).push(p)});
+ app.innerHTML='<div class="hero"><h1>Phrasal verbs</h1><p>Estudia por grupos, con tarjetas y quizzes. Dominas '+kn+' de '+PH.length+'.</p></div><div class="modes">'+M("PC","Tarjetas con seguimiento","Marca cuáles ya sabes y repasa las que no.")+M("PQ","Quiz de mis difíciles","Solo las que aún no dominas.")+M("PA","Quiz de todos","Todas las preguntas de phrasal verbs.")+M("PT","Cómo estudiar phrasal verbs","Trucos para recordarlos mejor.")+'<h2>Por grupos</h2>'+Object.keys(gs).map(function(b){return M("PG:"+b,b,gs[b].length+" phrasal verbs")}).join("")+'</div><div class="row"><button class="btn alt" id="back">Volver al inicio</button></div>';
+ bind();
+}
+function phGroup(b){
+ stop();mode="ph";user.phk=user.phk||{};
+ var L=PH.filter(function(p){return p[0].split(" ")[0]===b});
+ app.innerHTML='<div class="hero"><h1>'+esc(b)+'</h1><p>'+L.length+' phrasal verbs con '+esc(b)+'.</p></div>'+L.map(function(p){return '<div class="card gd"><b>'+(user.phk[p[0]]?"✓ ":"")+esc(p[0])+'</b><p>'+esc(p[1])+'</p><p class="mute">'+esc(p[2].replace("___",p[0].split(" ").slice(1).join(" ")))+'</p></div>'}).join("")+'<div class="row"><button class="btn" id="pc">Tarjetas de este grupo</button><button class="btn alt" id="pq">Quiz de este grupo</button><button class="btn alt" id="back">Volver</button></div>';
+ document.getElementById("pc").onclick=function(){phCards(L)};
+ document.getElementById("pq").onclick=function(){start("lvl",shuf(phQs(L)))};
+ document.getElementById("back").onclick=phHub;
+}
+function phCards(list){
+ stop();mode="ph";user.phk=user.phk||{};
+ var D=shuf(list.filter(function(p){return !user.phk[p[0]]})).concat(shuf(list.filter(function(p){return user.phk[p[0]]}))),c=0,flip=false;
+ function draw(){
+  if(c>=D.length){app.innerHTML='<div class="hero"><h1>¡Listo!</h1><p>Repasaste '+D.length+' phrasal verbs.</p></div><div class="row"><button class="btn" id="back">Volver</button></div>';document.getElementById("back").onclick=phHub;return}
+  var p=D[c],full=p[2].replace("___",p[0].split(" ").slice(1).join(" "));
+  app.innerHTML='<div class="top"><span>Tarjetas</span><span>'+(c+1)+' de '+D.length+'</span></div><div class="bar"><i style="width:'+(c/D.length*100)+'%"></i></div><button class="card flash" id="fc" aria-label="Voltear tarjeta">'+(flip?'<p class="q">'+esc(p[1])+'</p><p class="mute">'+esc(full)+'</p>':'<p class="q">'+esc(p[0])+'</p><p class="mute">Toca para ver el significado</p>')+'</button>'+(flip?'<div class="row"><button class="btn" id="kn">La sé</button><button class="btn alt" id="dk">Aún no</button></div>':'<div class="row"><button class="btn alt" id="sp">Escuchar</button></div>')+'<div class="row"><button class="btn alt" id="back">Salir</button></div>';
+  document.getElementById("fc").onclick=function(){flip=!flip;draw()};
+  var sp=document.getElementById("sp");if(sp)sp.onclick=function(){speak(p[0]+". "+full,"en-GB")};
+  var kn=document.getElementById("kn");if(kn)kn.onclick=function(){user.phk[p[0]]=1;save();c++;flip=false;draw()};
+  var dk=document.getElementById("dk");if(dk)dk.onclick=function(){delete user.phk[p[0]];save();c++;flip=false;draw()};
+  document.getElementById("back").onclick=phHub;
+ }
+ draw();
+}
+function phgo(m){
+ if(m==="PLAN")return ref("Plan de estudio de 4 semanas","Un plan sencillo para estudiar sin agobiarte.",PLAN);
+ if(m==="PH")return phHub();
+ if(m==="PC")return phCards(PH);
+ if(m==="PQ"){var u=PH.filter(function(p){return !(user.phk||{})[p[0]]});return start("lvl",shuf(phQs(u.length?u:PH)))}
+ if(m==="PA")return start("lvl",shuf(phQs(PH)));
+ if(m==="PT")return ref("Cómo estudiar phrasal verbs","Trucos para que dejen de ser un dolor de cabeza.",PHT,"PH");
+ if(m.slice(0,3)==="PG:")return phGroup(m.slice(3));
+}
+function pickG(idx,n){
+ var sn=user.seen||{},un=idx.filter(function(x){return !sn[x]}),re=idx.filter(function(x){return sn[x]});
+ return shuf(un).slice(0,n).concat(un.length<n?shuf(re).slice(0,n-un.length):[]);
+}
+function finalSet(){
+ var G=[["Parte 1",20],["Parte 2",20],["Parte 3",20],["Parte 4",14],["Parte 5",9],["Parte 6",4],["Parte 7",5],["Listening",11],["Phrasal verbs",25]],s=[];
+ G.forEach(function(g){s=s.concat(pickG(fq(g[0]),g[1]))});
+ return s.concat(pickG(fq("Verbos irregulares").concat(fq("Preposiciones")),12));
+}
+Object.assign(IC,{P:"🧩",PH:"🧩",PC:"🃏",PQ:"🎯",PA:"🏃",PT:"💡",PLAN:"🗓️",final:"🏆",FI:"🔁"});
+var WT=[
+["Essay","Some people say that students should do volunteer work as part of their education. Do you agree? Write about: 1. benefits for the community 2. benefits for students 3. your own idea."],
+["Essay","Technology makes our lives easier but also more stressful. Discuss: 1. communication 2. work and study 3. your own idea."],
+["Essay","Is it better to rent or to buy a home? Discuss: 1. cost 2. freedom 3. your own idea."],
+["Essay","Should public transport be free in big cities? Discuss: 1. the environment 2. the cost for the government 3. your own idea."],
+["Essay","Many people believe that learning a foreign language is essential today. Discuss: 1. work opportunities 2. travel 3. your own idea."],
+["Essay","Some people think that children spend too much time playing video games. Discuss: 1. health 2. learning and skills 3. your own idea."],
+["Essay","Is social media good for friendships? Discuss: 1. staying in touch 2. real conversations 3. your own idea."],
+["Essay","Should schools teach students how to manage money? Discuss: 1. future independence 2. time in the timetable 3. your own idea."],
+["Email","Your English friend Sam is coming to stay with you for a week. Write an email suggesting places to visit, food to try and what to bring."],
+["Email","You have just changed jobs. Write an email to a friend describing your new workplace, saying what you like and dislike, and inviting your friend to visit."],
+["Email","A friend asked for advice about learning to drive. Write an email with advice about lessons, practice and staying calm."],
+["Letter","You saw an advert for a summer job at a language school. Write a letter of application: say why you want the job, describe your experience and explain why you are suitable."],
+["Letter","You bought headphones online and they arrived broken. Write a letter of complaint: explain the problem and say what you want the company to do."],
+["Letter","The local council asked for ideas to improve the town centre. Write a letter suggesting two improvements and explaining why they are needed."],
+["Article","Write an article for a magazine called ‘The best way to relax after a hard week’."],
+["Article","Write an article about a person who has inspired you and explain why."],
+["Article","Write an article for a student magazine: ‘Should we spend a year travelling before starting university?’"],
+["Article","Write an article about a tradition from your country that visitors should experience."],
+["Review","Write a review of a restaurant or café you know well. Describe the food and atmosphere and say who you would recommend it to."],
+["Review","Write a review of a film, series or book that you enjoyed. Say what it is about and why others should watch or read it."],
+["Review","Write a review of an app that has helped you in your daily life. Explain what it does and what could be better."],
+["Report","Your college wants to improve its library. Write a report describing the present situation, suggesting two improvements and recommending which is more important."],
+["Report","A company asked you to report on the best way to help staff keep fit. Write a report with suggestions about exercise and healthy food."],
+["Report","Write a report for a tourist office on the main attractions of your town and suggest how to make them more popular."]
+];
+var LINK=["however","although","despite","in addition","moreover","furthermore","therefore","as a result","on the other hand","for example","for instance","in conclusion","to sum up","overall","firstly","secondly","finally","besides","nevertheless","whereas","while","in contrast","as well as","unless","in my opinion","because of","on the one hand","in spite of","apart from"];
+var ERR=[[/\bi am agree\b/i,"“I am agree” → “I agree”"],[/\bpeople is\b/i,"“people is” → “people are”"],[/\b(more|most) (better|best|bigger|easier|cheaper|worse|worst)\b/i,"No uses more/most con un comparativo ya formado"],[/\b(he|she|it) (have|don't|don’t|do not)\b/i,"Con he/she/it: has / doesn’t"],[/\b(I|you|we|they) (has|doesn't|doesn’t)\b/i,"Con I/you/we/they: have / don’t"],[/\bdepends? of\b/i,"“depend on”, no “depend of”"],[/\binterested (on|about)\b/i,"“interested in”"],[/\bmarried with\b/i,"“married to”"],[/\bafraid from\b/i,"“afraid of”"],[/\bi have \d+ years\b/i,"Edad: “I am 20 years old”"],[/\bin the other hand\b/i,"“on the other hand”"],[/\binformations\b|\badvices\b|\bfurnitures\b|\bmuch people\b/i,"Information, advice y furniture no llevan plural; con people usa many"],[/\bdespite of\b/i,"“despite” va sin “of” (o usa “in spite of”)"],[/\b(explain|suggest) me\b/i,"“explain to me” / “suggest that I…”"],[/\bmore and more people is\b/i,"“more and more people are”"]];
+var SP={definately:"definitely",recieve:"receive",beleive:"believe",enviroment:"environment",freind:"friend",occured:"occurred",seperate:"separate",untill:"until",wich:"which",becuase:"because",adress:"address",goverment:"government",diferent:"different",knowlege:"knowledge",intresting:"interesting",beatiful:"beautiful",excelent:"excellent",necesary:"necessary",comunicate:"communicate",importent:"important",tomorow:"tomorrow",probaly:"probably",alot:"a lot"};
+var ES={el:1,los:1,las:1,una:1,pero:1,porque:1,muy:1,para:1,con:1,que:1,del:1,por:1,tambien:1,donde:1};
+var STOP={their:1,there:1,which:1,would:1,could:1,should:1,about:1,these:1,those:1,because:1,where:1,while:1,being:1,other:1,really:1,think:1,things:1,thing:1,people:0};
+function wrAnalyze(text,type){
+ var t=text.replace(/’/g,"'"),words=t.trim().split(/\s+/).filter(Boolean),w=words.length,low=t.toLowerCase();
+ var paras=t.split(/\n\s*\n/).filter(function(x){return x.trim()}).length;if(paras<2)paras=t.split(/\n/).filter(function(x){return x.trim()}).length||1;
+ var sents=t.split(/[.!?]+(?:\s|$)/).filter(function(x){return x.trim()}),avg=sents.length?Math.round(w/sents.length):0;
+ var toks=low.match(/[a-z']+/g)||[],cnt={},uniq={};toks.forEach(function(x){uniq[x]=1;cnt[x]=(cnt[x]||0)+1});
+ var ur=toks.length?Object.keys(uniq).length/toks.length:0;
+ var rep=Object.keys(cnt).filter(function(x){return x.length>=5&&!STOP[x]&&cnt[x]>=5}).sort(function(a,b){return cnt[b]-cnt[a]}).slice(0,3).map(function(x){return x+" ("+cnt[x]+")"});
+ var links=LINK.filter(function(l){return low.indexOf(l)>-1});
+ var F=[];
+ if(/\bif\b/.test(low)&&/\b(would|will)\b/.test(low))F.push("condicionales");
+ if(/\b(who|which|whose|where)\b/.test(low))F.push("oraciones de relativo");
+ if(/\b(is|are|was|were|been|be|being)\s+\w+(ed|en)\b/.test(low))F.push("voz pasiva");
+ if(/\b(should|must|might|could|may|ought)\b/.test(low))F.push("verbos modales");
+ if(/\b(have|has|had)\s+(\w+ed|been|done|gone|seen|made|taken|given|known|become)\b/.test(low))F.push("tiempos perfectos");
+ if(/\b(although|despite|however|whereas|in spite of|nevertheless)\b/.test(low))F.push("contraste");
+ var errs=[];
+ ERR.forEach(function(e){var m=t.match(e[0]);if(m)errs.push("“"+m[0]+"”: "+e[1])});
+ toks.forEach(function(x){if(SP[x]&&!errs.some(function(e){return e.indexOf("“"+x+"”")===0}))errs.push("“"+x+"”: se escribe “"+SP[x]+"”")});
+ var li=(t.match(/(^|[^\w'])i(?=[^\w']|$)/g)||[]).length;if(li)errs.push("Escribiste “i” en minúscula "+li+(li===1?" vez":" veces")+": el pronombre siempre es “I”");
+ var lc=sents.filter(function(x){return /^[a-z]/.test(x.trim())}).length;if(lc)errs.push("Hay "+lc+(lc===1?" frase que empieza":" frases que empiezan")+" con minúscula");
+ var es=toks.filter(function(x){return ES[x]}).length;
+ var contr=(t.match(/\b\w+(n't|'ll|'re|'ve|'m|'d)\b/gi)||[]).length;
+ var formal=type==="Essay"||type==="Letter"||type==="Report";
+ var greet=/^\s*(dear|hi|hello)\b/i.test(t),close=/(regards|yours|best wishes|sincerely|faithfully|love|cheers|see you)/i.test(t.slice(-120));
+ var head=t.split(/\n/).filter(function(x){var y=x.trim();return y&&y.split(/\s+/).length<=6&&!/[.!?]$/.test(y)}).length;
+ var concl=/(in conclusion|to sum up|overall|all in all|to conclude)/i.test(low);
+ var very=cnt.very||0,good=[],fix=[];
+ var content=Math.min(5,(w<100?1:w<200?2:4)+(paras>=3?1:0));
+ var comm=3;
+ if(formal&&contr>2){comm--;fix.push("En un texto formal evita las contracciones (don’t, can’t): escribe “do not”, “cannot”.")}
+ if(type==="Email"||type==="Letter"){if(greet&&close){comm++;good.push("Incluiste saludo y despedida.")}else{comm--;fix.push("Falta "+(!greet?"el saludo (Dear…)":"")+(!greet&&!close?" y ":"")+(!close?"la despedida (Best wishes / Yours faithfully)":"")+".")}}
+ if(type==="Report"){if(head>=2){comm++;good.push("Usaste encabezados, como pide un informe.")}else{comm--;fix.push("Un informe necesita encabezados: Introduction, Findings, Recommendations.")}}
+ if(type==="Essay"){if(concl){comm++;good.push("Cerraste con una conclusión.")}else fix.push("Termina el ensayo con una conclusión (In conclusion, To sum up…).")}
+ if(type==="Article"&&t.indexOf("?")>-1){comm++;good.push("Usaste una pregunta para atraer al lector.")}
+ if(type==="Review"&&/recommend/i.test(low)){comm++;good.push("Incluiste una recomendación.")}
+ if(type==="Review"&&!/recommend/i.test(low))fix.push("En una reseña, recomienda (o no) a quién le gustaría: I would recommend it to…");
+ if(type==="Article"&&t.indexOf("?")<0)fix.push("En un artículo, engancha al lector con una pregunta o una frase llamativa.");
+ comm=Math.max(1,Math.min(5,comm));
+ var org=Math.min(5,1+(paras>=3?1:0)+(links.length>=3?1:0)+(links.length>=6?1:0)+(concl||type==="Report"||type==="Email"||type==="Letter"||type==="Article"||type==="Review"?1:0));
+ var lang=Math.max(1,Math.min(5,3+(F.length>=4?1:0)+(F.length<2?-1:0)+(errs.length<=1?1:errs.length>=6?-1:0)+(avg>=11&&avg<=25?0:-0)));
+ if(w>=200)good.push("Llegaste al mínimo de 200 palabras ("+w+").");else fix.push("Te faltan "+(200-w)+" palabras para llegar a 200.");
+ if(paras>=3)good.push("Organizaste el texto en "+paras+" párrafos.");else fix.push("Divide el texto en al menos 3 párrafos (introducción, desarrollo y cierre).");
+ if(links.length>=4)good.push("Usaste varios conectores: "+links.slice(0,5).join(", ")+".");else fix.push("Usa más conectores (however, moreover, for example, as a result…). Usaste "+links.length+".");
+ if(F.length>=3)good.push("Buena variedad de estructuras: "+F.join(", ")+".");else fix.push("Agrega más estructuras: condicionales, voz pasiva, oraciones con who/which"+(F.length?" (ya usaste: "+F.join(", ")+")":"")+".");
+ if(rep.length)fix.push("Repites mucho: "+rep.join(", ")+". Busca sinónimos.");
+ if(very>3)fix.push("Usaste “very” "+very+" veces. Cambia “very good” por “excellent”, “very big” por “huge”.");
+ if(avg&&avg<9)fix.push("Tus frases son muy cortas (promedio "+avg+" palabras). Únelas con conectores.");
+ if(avg>30)fix.push("Tus frases son muy largas (promedio "+avg+" palabras). Divídelas.");
+ if(es>=3)fix.push("Parece que hay palabras en español. Escribe todo en inglés.");
+ if(!errs.length)good.push("No detecté errores típicos.");
+ var total=content+comm+org+lang,a=total/4,band=a>=4.3?"nivel de nota A":a>=3.6?"nivel de nota B":a>=3?"nivel de nota C":"todavía por debajo de B2";
+ return {w:w,paras:paras,sc:[["Content",content],["Communicative Achievement",comm],["Organisation",org],["Language",lang]],total:total,band:band,good:good,fix:fix,errs:errs};
+}
+function wrHtml(o){
+ var h='<div class="card" style="margin-top:14px"><p class="mute">Estimación automática</p><div class="score">'+o.total+' / 20</div><p><b>'+o.band+'</b> · '+o.w+' palabras</p><div class="res">'+o.sc.map(function(x){return '<div>'+x[0]+'<br><b>'+x[1]+'/5</b></div>'}).join("")+'</div>';
+ if(o.good.length)h+='<h2 style="font-size:1.1rem;margin:14px 0 4px">Lo que hiciste bien</h2>'+o.good.map(function(x){return '<div class="rev"><span style="color:var(--ok)">✓</span> '+esc(x)+'</div>'}).join("");
+ if(o.fix.length)h+='<h2 style="font-size:1.1rem;margin:14px 0 4px">Lo que debes mejorar</h2>'+o.fix.map(function(x){return '<div class="rev"><span style="color:var(--bad)">✗</span> '+esc(x)+'</div>'}).join("");
+ if(o.errs.length)h+='<h2 style="font-size:1.1rem;margin:14px 0 4px">Posibles errores</h2>'+o.errs.map(function(x){return '<div class="rev">'+esc(x)+'</div>'}).join("");
+ return h+'<p class="mute" style="margin-top:14px">Es una revisión automática por reglas: detecta errores típicos, estructura y variedad, pero no entiende el sentido del texto ni encuentra todos los errores. Pide a una persona que te lo revise también.</p></div>';
+}
+function writing(t){
+ stop();mode="wr";user.wused=user.wused||[];user.wr=user.wr||[];
+ if(t===undefined){var un=WT.map(function(x,n){return n}).filter(function(n){return user.wused.indexOf(n)<0});if(!un.length){user.wused=[];un=WT.map(function(x,n){return n})}t=un[Math.floor(Math.random()*un.length)];user.wused.push(t);save()}
+ var T=WT[t],H=user.wr.slice(-3).reverse().map(function(x){return x.d+": "+x.w+" palabras, "+x.s+"/20"}).join(", ");
+ app.innerHTML='<div class="hero"><div class="chips"><span class="chip f">'+T[0]+'</span></div><h1>Writing</h1><p>Escribe al menos 200 palabras y pide la revisión.</p></div><div class="card"><p class="q" style="font-size:1.1rem">'+esc(T[1])+'</p><textarea id="wt" rows="12" placeholder="Write your text here…" aria-label="Tu texto"></textarea><p id="wc" class="mute">0 / 200 palabras</p><div class="row"><button class="btn" id="wk">Revisar mi texto</button><button class="btn alt" id="wn">Otro tema</button><button class="btn alt" id="wb">Salir</button></div>'+(H?'<p class="mute" style="margin:12px 0 0">Tus últimos textos: '+esc(H)+'</p>':'')+'</div><div id="wr" aria-live="polite"></div>';
+ var ta=document.getElementById("wt"),wc=document.getElementById("wc");
+ ta.oninput=function(){var n=ta.value.trim().split(/\s+/).filter(Boolean).length;wc.textContent=n+" / 200 palabras"+(n>=200?" ✓":"");wc.style.color=n>=200?"var(--ok)":""};
+ document.getElementById("wk").onclick=function(){
+  var n=ta.value.trim().split(/\s+/).filter(Boolean).length,r=document.getElementById("wr");
+  if(n<30){r.innerHTML='<p style="color:var(--bad)">Escribe un poco más antes de revisar (mínimo 30 palabras).</p>';return}
+  var o=wrAnalyze(ta.value,T[0]);user.wr.push({d:new Date().toLocaleDateString("es-PE"),w:o.w,s:o.total});user.wr=user.wr.slice(-10);save();
+  r.innerHTML=wrHtml(o);if(r.scrollIntoView)r.scrollIntoView({behavior:"smooth"});
+ };
+ document.getElementById("wn").onclick=function(){writing()};
+ document.getElementById("wb").onclick=function(){sub("practicar")};
+}
+function fa(){
+ var F=user.finals||[];if(!F.length)return "";
+ var a=Math.round(F.reduce(function(s,x){return s+x.p},0)/F.length);
+ return '<p class="mute" style="margin:6px 0 0">Examen final: promedio '+a+'% en '+F.length+(F.length===1?' intento':' intentos')+'</p>';
+}
+var AD={"Parte 1":"Practica colocaciones y phrasal verbs en Practicar, Parte 1.","Parte 2":"Repasa la guía de gramática y practica la Parte 2.","Parte 3":"Estudia formación de palabras (prefijos y sufijos) y practica la Parte 3.","Parte 4":"Practica las transformaciones y revisa pasiva, condicionales y wish.","Parte 5":"Lee primero las preguntas y busca la respuesta en el texto. Mira las estrategias por parte.","Parte 6":"Fíjate en pronombres y conectores antes y después de cada espacio.","Parte 7":"Busca sinónimos de las palabras clave de la pregunta.","Listening":"Practica Listening con audio varias veces y anota palabras clave.","Phrasal verbs":"Estudia los grupos y usa las tarjetas con seguimiento.","Verbos irregulares":"Repasa la lista de verbos irregulares en Estudiar.","Preposiciones":"Repasa las preposiciones frecuentes en Estudiar."};
+function finalReport(tb,tt,pc){
+ var p=Math.round(pc*100);
+ user.finals=(user.finals||[]).concat([{d:new Date().toLocaleDateString("es-PE"),p:p}]).slice(-10);save();
+ var F=user.finals,avg=Math.round(F.reduce(function(s,x){return s+x.p},0)/F.length),best=Math.max.apply(null,F.map(function(x){return x.p}));
+ var rows=Object.keys(tt).map(function(k){return {k:k,p:Math.round(tb[k]/tt[k]*100)}}).sort(function(a,b){return a.p-b.p});
+ var low=rows.filter(function(r){return r.p<70}),hi=rows.filter(function(r){return r.p>=80});
+ var h='<h2 style="font-size:1.15rem;margin:18px 0 6px">Tu puntaje</h2><p><b>'+p+'%</b> en este intento. Promedio de tus '+F.length+(F.length===1?' examen final':' exámenes finales')+': <b>'+avg+'%</b>. Mejor intento: <b>'+best+'%</b>.</p>';
+ if(F.length>1){var d=p-F[F.length-2].p;h+='<p class="mute">'+(d>0?"Subiste "+d+" puntos":d<0?"Bajaste "+(-d)+" puntos":"Igual")+' respecto al intento anterior.</p>'}
+ h+='<h2 style="font-size:1.15rem;margin:18px 0 6px">Qué te falta</h2>';
+ if(low.length)h+=low.map(function(r){return '<div class="rev"><b>'+esc(r.k)+': '+r.p+'%</b><br>'+esc(AD[r.k]||"Repasa esta parte en Practicar.")+'</div>'}).join("");
+ else h+='<p>Estás por encima del 70% en todas las partes. Sigue practicando para subir tu promedio.</p>';
+ if(hi.length)h+='<p class="mute" style="margin-top:12px">Tus puntos fuertes: '+hi.map(function(r){return esc(r.k)+" ("+r.p+"%)"}).join(", ")+'.</p>';
+ return h;
+}
+Object.assign(IC,{WR:"✍️"});
+function home(){stop();if(user)menu();else welcome("in")}
+home();
+</script>
+</body>
+</html>
